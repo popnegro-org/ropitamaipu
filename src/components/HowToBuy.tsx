@@ -4,21 +4,21 @@ import { MessageCircle, Home, Sparkles } from 'lucide-react';
 const steps = [
   {
     icon: Sparkles,
-    title: '1. Elegí tus prendas',
+    title: '1. Explorá las prendas',
     description:
-      'Mirá el catálogo y anotá las prendas que te gustaron. Cada una tiene su talle y su estado publicado.',
+      'Estamos preparando las fichas del catálogo. Los talles, precios y detalles se publicarán cuando estén confirmados.',
   },
   {
     icon: MessageCircle,
-    title: '2. Escribinos por WhatsApp',
+    title: '2. Consultanos por WhatsApp',
     description:
-      'Tocá la prenda y se abre una conversación con el mensaje listo. Confirmamos disponibilidad y respondemos tus consultas.',
+      'Escribinos para conocer las prendas disponibles, recibir más información y resolver tus dudas antes de coordinar.',
   },
   {
     icon: Home,
-    title: '3. Elegí cómo recibirlo',
+    title: '3. Coordiná la entrega',
     description:
-      'Coordinamos la entrega personal a domicilio o el retiro en nuestra zona de Maipú, en el día y horario que te quede cómodo.',
+      'Podés elegir entrega personal a domicilio o retiro coordinado en nuestra zona de Maipú. Día y horario se acuerdan por WhatsApp.',
   },
 ];
 
@@ -58,9 +58,9 @@ export default function HowToBuy() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-olive-300/20 bg-olive-500/10 p-7 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-display text-2xl">¿Lista para elegir?</h3>
+            <h3 className="font-display text-2xl">¿Buscás algo en particular?</h3>
             <p className="mt-2 text-sm text-cream-300/85">
-              Retiro coordinado previamente por WhatsApp en Maipú, Mendoza.
+              Escribinos y coordinamos la consulta y la modalidad de entrega en Maipú, Mendoza.
             </p>
           </div>
           <a
