@@ -14,8 +14,12 @@ export default function Catalog() {
   const [query, setQuery] = useState('');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
 
+  const availableCategories = useMemo(
+    () => categories.filter((category) => garments.some((garment) => garment.category === category)),
+    [],
+  );
   const availableSizes = useMemo(() => {
-    const sizes = new Set(garments.map((garment) => garment.size));
+    const sizes = new Set(garments.map((garment) => garment.size).filter(Boolean));
     return sizeFilters.filter((size) => size === 'Todos' || sizes.has(size));
   }, []);
 
@@ -44,8 +48,13 @@ export default function Catalog() {
             <p className="mt-3 text-forest-800/70" aria-live="polite">
               {garments.length} {garments.length === 1 ? 'prenda en catálogo' : 'prendas en catálogo'} · {availableCount} disponibles.
             </p>
+            {garments.length > 0 && availableCount === 0 && (
+              <p className="mt-2 max-w-xl text-sm text-forest-800/70">
+                Estamos verificando la información de las prendas. Consultanos por WhatsApp para conocer las novedades.
+              </p>
+            )}
           </div>
-          {garments.length > 0 && (
+          {availableCount > 0 && (
             <label className="inline-flex cursor-pointer items-center gap-3 text-sm text-forest-800">
               <input type="checkbox" checked={onlyAvailable} onChange={(event) => setOnlyAvailable(event.target.checked)} className="h-4 w-4 accent-forest-700" />
               Mostrar solo disponibles
@@ -63,25 +72,31 @@ export default function Catalog() {
                   placeholder="Buscar por prenda, categoría o código"
                   className="w-full rounded-full border border-forest-900/15 bg-cream-50 py-3 pl-11 pr-4 text-sm text-forest-900 outline-none transition focus:border-olive-600 focus:ring-2 focus:ring-olive-600/15" />
               </label>
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div role="group" aria-label="Filtrar por categoría" className="flex flex-wrap gap-2">
-                  {(['Todas', ...categories] as const).map((category) => (
-                    <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}
-                      className={`rounded-full px-4 py-2 text-sm transition-colors ${activeCategory === category ? 'bg-forest-800 text-cream-100' : 'border border-forest-900/15 text-forest-800 hover:border-forest-800/50'}`}>
-                      {category}
-                    </button>
-                  ))}
+              {(availableCategories.length > 1 || availableSizes.length > 1) && (
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  {availableCategories.length > 1 && (
+                    <div role="group" aria-label="Filtrar por categoría" className="flex flex-wrap gap-2">
+                      {(['Todas', ...availableCategories] as CategoryFilter[]).map((category) => (
+                        <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category}
+                          className={`rounded-full px-4 py-2 text-sm transition-colors ${activeCategory === category ? 'bg-forest-800 text-cream-100' : 'border border-forest-900/15 text-forest-800 hover:border-forest-800/50'}`}>
+                          {category}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {availableSizes.length > 1 && (
+                    <div role="group" aria-label="Filtrar por talle" className="flex items-center gap-2">
+                      <span className="mr-1 text-xs uppercase tracking-[0.15em] text-forest-800/60">Talle</span>
+                      {availableSizes.map((size) => (
+                        <button key={size} type="button" onClick={() => setActiveSize(size)} aria-pressed={activeSize === size}
+                          className={`h-9 min-w-9 rounded-full px-2 text-sm transition-colors ${activeSize === size ? 'bg-olive-600 text-cream-100' : 'border border-forest-900/15 text-forest-800 hover:border-olive-600'}`}>
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div role="group" aria-label="Filtrar por talle" className="flex items-center gap-2">
-                  <span className="mr-1 text-xs uppercase tracking-[0.15em] text-forest-800/60">Talle</span>
-                  {availableSizes.map((size) => (
-                    <button key={size} type="button" onClick={() => setActiveSize(size)} aria-pressed={activeSize === size}
-                      className={`h-9 min-w-9 rounded-full px-2 text-sm transition-colors ${activeSize === size ? 'bg-olive-600 text-cream-100' : 'border border-forest-900/15 text-forest-800 hover:border-olive-600'}`}>
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              )}
             </div>
             {filtered.length ? (
               <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
