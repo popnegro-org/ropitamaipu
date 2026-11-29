@@ -9,7 +9,7 @@ class ImportCatalogTests(unittest.TestCase):
         self.assertEqual(normalize_header("  CATEGORÍA   "), "categoria")
 
     def test_maps_spanish_headers(self):
-        mapped = map_headers(["Código", "Nombre", "Imagen", "Talle"])
+        mapped = map_headers(["Código   prenda", "Nombre", "Imagen", "Talle"])
         self.assertEqual(mapped["id"], 0)
         self.assertEqual(mapped["imageUrl"], 2)
         self.assertEqual(mapped["size"], 3)
