@@ -28,7 +28,55 @@ Vite + React + TypeScript + Tailwind CSS. Tests con Vitest y Testing Library. De
 
 ## Actualizar el catálogo
 
-Editar `src/data/garments.ts`. Cada prenda utiliza el siguiente modelo:
+### Importación desde Excel (.xls / .xlsx)
+
+El importador está en `scripts/import_catalog.py` y admite encabezados en español o inglés. Columnas reconocidas:
+
+| Campo | Obligatorio | Encabezados habituales |
+|---|---:|---|
+| ID | Sí | Código, SKU |
+| Nombre | Sí | Prenda |
+| Imagen | Sí | Foto, URL imagen |
+| Categoría | No | Categoría |
+| Talle | No | Talle, Talla |
+| Condición | No | Condición, Estado de conservación |
+| Descripción | No | Notas, Observaciones |
+| Precio | No | Precio ARS |
+| Disponibilidad | No | Disponibilidad |
+
+Categorías, talles, condiciones y estados deben coincidir con los valores permitidos en el modelo. Si la disponibilidad está vacía, se importa como `pending`. Las imágenes locales deben existir dentro de `public/prendas/`; también se aceptan URLs HTTPS.
+
+Instalar la dependencia del importador:
+
+```bash
+python -m pip install -r requirements-import.txt
+```
+
+Primero ejecutar una previsualización (no modifica archivos):
+
+```bash
+python scripts/import_catalog.py productos.xls
+# También admite .xlsx y selección de hoja:
+python scripts/import_catalog.py productos.xlsx --hoja Inventario
+```
+
+Solo después de revisar el resumen y corregir errores, generar el módulo que consume el catálogo:
+
+```bash
+python scripts/import_catalog.py productos.xls --apply --overwrite
+```
+
+La escritura reemplaza `src/data/garments.imported.ts`; requiere ambos flags explícitos. El catálogo importado reemplaza las 16 fichas preliminares en la aplicación. Revisar manualmente nombres, fotografías, precios y disponibilidad antes de integrar/publicar el archivo generado. No usar valores estimados.
+
+Pruebas del importador:
+
+```bash
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+### Edición manual
+
+Editar `src/data/garments.ts` cuando no se use Excel. Cada prenda utiliza el siguiente modelo:
 
 ```ts
 {
