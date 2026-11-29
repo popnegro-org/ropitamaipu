@@ -122,7 +122,7 @@ El repositorio no contiene actualmente `package-lock.json`; la instalación repr
 
 ## CI
 
-`.github/workflows/ci.yml` ejecuta tests, lint, typecheck y build con Node.js 22 en cada PR hacia `main` y en pushes a `main`.
+`.github/workflows/ci.yml` ejecuta tests del importador Excel con Python 3.12, tests de aplicación, lint, typecheck y build con Node.js 22 en cada PR hacia `main` y en pushes a `main`.
 
 ## Pendientes de validación humana
 
@@ -139,7 +139,8 @@ El repositorio no contiene actualmente `package-lock.json`; la instalación repr
 - [x] Estados para fichas pendientes, disponibles, reservadas y vendidas.
 - [x] Consultas por WhatsApp para prendas confirmadas como disponibles.
 - [x] Entrega a domicilio y retiro coordinado descritos en la landing.
+- [x] Importador Excel `.xls` / `.xlsx` con previsualización, validación y protección contra sobrescritura.
 - [x] Tests, lint, typecheck y build configurados en CI.
-- [ ] CI verde en el commit actual.
+- [x] CI verde en el commit actual (run 46205326510).
 - [ ] QA visual y funcional de producción posterior a los últimos cambios.
 - [ ] Validación humana de fotos y datos comerciales.
