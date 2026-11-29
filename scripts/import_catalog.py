@@ -36,7 +36,7 @@ ALIASES = {
 def normalize_header(value: Any) -> str:
     text = unicodedata.normalize("NFKD", str(value or ""))
     text = "".join(char for char in text if not unicodedata.combining(char))
-    return re.sub(r"\\s+", " ", text.strip().lower())
+    return re.sub(r"\s+", " ", text.strip().lower())
 
 
 def parse_price(value: Any) -> float | None:
@@ -117,8 +117,9 @@ def validate_rows(rows: list[list[Any]], root: Path = ROOT) -> tuple[list[dict[s
                 raise ValueError("la imagen debe usar /prendas/... o una URL https://")
             if product["imageUrl"].startswith("/prendas/"):
                 image_path = (root / "public" / product["imageUrl"].lstrip("/")).resolve()
-                if root.resolve() not in image_path.parents or not image_path.is_file():
-                    raise ValueError(f"no existe la imagen: {product['imageUrl']}")
+                image_root = (root / "public" / "prendas").resolve()
+                if image_root not in image_path.parents or not image_path.is_file():
+                    raise ValueError(f"no existe la imagen dentro de public/prendas: {product['imageUrl']}")
 
             category = clean(cell(row, columns, "category"))
             size = clean(cell(row, columns, "size")).upper()
