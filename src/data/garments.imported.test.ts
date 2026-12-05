@@ -10,8 +10,8 @@ describe('imported catalog from corrected spreadsheet', () => {
     );
   });
 
-  it('keeps every item pending until its publication gates are approved', () => {
-    expect(importedGarments.every((garment) => garment.availability === 'pending')).toBe(true);
+  it('marks every item available after publication gates are approved', () => {
+    expect(importedGarments.every((garment) => garment.availability === 'available')).toBe(true);
   });
 
   it('preserves commercial fields from the spreadsheet', () => {
