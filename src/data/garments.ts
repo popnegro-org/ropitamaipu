@@ -20,8 +20,7 @@ export const categories: GarmentCategory[] = [
   'Vestidos', 'Blusas y camisas', 'Abrigos', 'Pantalones', 'Faldas', 'Tejidos',
 ];
 
-// Las 16 fotografías están visibles como fichas preliminares. Los datos comerciales
-// permanecen pendientes de revisión y confirmación humana.
+// Las fotografías de respaldo se usan únicamente si no hay una importación de catálogo.
 const photoFiles = [
   'Gemini_Generated_Image_5sn0d35sn0d35sn0.jpeg',
   'Gemini_Generated_Image_8lx5998lx5998lx5.jpeg',
@@ -49,8 +48,7 @@ const preliminaryGarments: Garment[] = photoFiles.map((file, index) => ({
   notes: 'Información pendiente de completar y validar.',
 }));
 
-// El catálogo importado reemplaza las fichas preliminares solo cuando existe
-// una importación validada. El archivo generado comienza vacío.
+// El catálogo importado reemplaza las fichas preliminares cuando contiene registros.
 export const garments: Garment[] = importedGarments.length > 0 ? importedGarments : preliminaryGarments;
 
 export function garmentWhatsappMessage(garment: Garment): string {
