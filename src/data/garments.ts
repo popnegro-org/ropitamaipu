@@ -1,3 +1,5 @@
+import { importedGarments } from './garments.imported';
+
 export type GarmentCategory = 'Vestidos' | 'Blusas y camisas' | 'Abrigos' | 'Pantalones' | 'Faldas' | 'Tejidos';
 export type GarmentSize = 'S' | 'M' | 'L' | 'XL';
 export type GarmentAvailability = 'available' | 'reserved' | 'sold' | 'pending';
@@ -39,13 +41,17 @@ const photoFiles = [
   'musculosa-blanca-sarkany.jpeg',
 ];
 
-export const garments: Garment[] = photoFiles.map((file, index) => ({
+const preliminaryGarments: Garment[] = photoFiles.map((file, index) => ({
   id: `RC-${String(index + 1).padStart(3, '0')}`,
   name: `Prenda ${String(index + 1).padStart(2, '0')}`,
   imageUrl: `/prendas/${encodeURIComponent(file)}`,
   availability: 'pending',
   notes: 'Información pendiente de completar y validar.',
 }));
+
+// El catálogo importado reemplaza las fichas preliminares solo cuando existe
+// una importación validada. El archivo generado comienza vacío.
+export const garments: Garment[] = importedGarments.length > 0 ? importedGarments : preliminaryGarments;
 
 export function garmentWhatsappMessage(garment: Garment): string {
   return [

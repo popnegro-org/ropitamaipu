@@ -5,42 +5,107 @@ Landing comercial de **Ropero Circular**, emprendimiento de ropa usada y prendas
 - Eslogan: *Ropa usada, nuevas oportunidades.*
 - WhatsApp: [+54 9 261 670-6710](https://wa.me/5492616706710)
 - Instagram: pendiente de configurar.
+- Sitio: https://ropitamaipu.vercel.app
+
+## Alcance actual
+
+PMV estático para presentar el emprendimiento, mostrar fichas preliminares y derivar consultas a WhatsApp. No incluye backend, base de datos, carrito, pagos ni autenticación.
+
+El catálogo contiene 16 fichas preliminares asociadas a imágenes de `public/prendas/`. Sus nombres, categorías, talles, condición, precios y disponibilidad comercial no deben considerarse confirmados. Todas permanecen en estado `pending` hasta que el propietario revise y complete la información real.
+
+**No publicar una prenda como disponible ni habilitar su consulta individual hasta verificar su identidad, fotografía, datos y disponibilidad.** Las imágenes con nombres `Gemini_Generated_Image_*` requieren revisión humana para confirmar que representan fielmente los productos ofrecidos.
 
 ## Stack
 
-Vite + React + TypeScript + Tailwind CSS. Sin backend, base de datos, carrito, pagos ni autenticación, según el alcance del PMV.
+Vite + React + TypeScript + Tailwind CSS. Tests con Vitest y Testing Library. Despliegue en Vercel y CI en GitHub Actions.
 
 ## Arquitectura
 
 - `src/data/site.ts`: datos comerciales y configuración de Instagram.
-- `src/data/garments.ts`: modelo tipado y catálogo editable.
+- `src/data/garments.ts`: modelo tipado, estados y catálogo editable.
 - `src/components`: navegación, portada, catálogo, compra, información y contacto.
+- `public/prendas/`: fotografías utilizadas por las fichas del catálogo.
 
 ## Actualizar el catálogo
 
-Editá `src/data/garments.ts`. El arreglo `garments` comienza vacío intencionalmente: no se publican productos de ejemplo como si fueran inventario real. Agregá únicamente prendas verificadas y con disponibilidad confirmada.
+### Importación desde Excel (.xls / .xlsx)
 
-Cada prenda utiliza este modelo:
+El importador está en `scripts/import_catalog.py` y admite encabezados en español o inglés. Columnas reconocidas:
+
+| Campo | Obligatorio | Encabezados habituales |
+|---|---:|---|
+| ID | Sí | Código, SKU |
+| Nombre | Sí | Prenda |
+| Imagen | Sí | Foto, URL imagen |
+| Categoría | No | Categoría |
+| Talle | No | Talle, Talla |
+| Condición | No | Condición, Estado de conservación |
+| Descripción | No | Notas, Observaciones |
+| Precio | No | Precio ARS |
+| Disponibilidad | No | Disponibilidad |
+
+Categorías, talles, condiciones y estados deben coincidir con los valores permitidos en el modelo. Si la disponibilidad está vacía, se importa como `pending`. Las imágenes locales deben existir dentro de `public/prendas/`; también se aceptan URLs HTTPS.
+
+Instalar la dependencia del importador:
+
+```bash
+python -m pip install -r requirements-import.txt
+```
+
+Primero ejecutar una previsualización (no modifica archivos):
+
+```bash
+python scripts/import_catalog.py productos.xls
+# También admite .xlsx y selección de hoja:
+python scripts/import_catalog.py productos.xlsx --hoja Inventario
+```
+
+Solo después de revisar el resumen y corregir errores, generar el módulo que consume el catálogo:
+
+```bash
+python scripts/import_catalog.py productos.xls --apply --overwrite
+```
+
+La escritura reemplaza `src/data/garments.imported.ts`; requiere ambos flags explícitos. El catálogo importado reemplaza las 16 fichas preliminares en la aplicación. Revisar manualmente nombres, fotografías, precios y disponibilidad antes de integrar/publicar el archivo generado. No usar valores estimados.
+
+Pruebas del importador:
+
+```bash
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+### Edición manual
+
+Editar `src/data/garments.ts` cuando no se use Excel. Cada prenda utiliza el siguiente modelo:
 
 ```ts
 {
-  id: 'vst-01',                    // identificador único
+  id: 'RC-001',                    // identificador único
   name: 'Nombre real de la prenda',
-  category: 'Vestidos',
+  category: 'Vestidos',            // atributo confirmado
   size: 'M',                       // S | M | L | XL
   condition: 'Muy bueno',          // Impecable | Muy bueno | Bueno
   notes: 'Descripción comprobada.',
   priceArs: 15000,                 // opcional; precio confirmado en ARS
-  imageUrl: 'https://...',         // opcional; fotografía real y pública
-  availability: 'available',      // available | reserved | sold
+  imageUrl: '/prendas/foto.jpeg',  // imagen revisada y existente
+  availability: 'available',      // available | reserved | sold | pending
 }
 ```
 
-No cargues precios, fotografías ni atributos que no hayan sido confirmados. Las tarjetas muestran un marcador neutro cuando falta la fotografía y permiten consultar el precio por WhatsApp cuando no está informado. Los filtros incluyen categoría, talle, disponibilidad y búsqueda por nombre, descripción o código.
+Los atributos comerciales opcionales deben agregarse solo cuando estén confirmados. Para una ficha aún no validada, mantener `availability: 'pending'` y no inventar datos.
 
-## Instagram
+## Integraciones
 
-La URL del perfil no está inventada ni publicada. Cuando el propietario la comparta, configurar `src/data/site.ts`. Mientras `url` sea `null`, no se enlaza a un perfil inexistente.
+- **WhatsApp:** enlaces `wa.me` con mensajes prearmados. No existe integración con WhatsApp Business API ni registro automático de consultas.
+- **Instagram:** no conectado. `handle` y `url` permanecen en `null` hasta recibir el perfil oficial.
+- **Vercel:** hosting y despliegue del frontend.
+- **GitHub Actions:** tests, lint, typecheck y build.
+- **Backend / base de datos / pagos:** no incluidos en este PMV.
+- **Analítica:** no configurada en el código actual.
+
+## Configuración comercial
+
+`src/data/site.ts` contiene el número de WhatsApp, ubicación general y enlaces sociales. No agregar dirección residencial ni horarios no confirmados. La entrega a domicilio y el retiro se coordinan previamente por WhatsApp.
 
 ## Comandos
 
@@ -48,34 +113,34 @@ La URL del perfil no está inventada ni publicada. Cuando el propietario la comp
 npm install
 npm run dev
 npm test
-npm run test:watch        # modo interactivo
 npm run lint
 npm run typecheck
 npm run build
 ```
 
-## Tests y CI
+El repositorio no contiene actualmente `package-lock.json`; la instalación reproducible con `npm ci` queda pendiente de incorporar un lockfile revisado.
 
-- Vitest ejecuta pruebas unitarias y de componentes en jsdom.
-- Testing Library verifica la interfaz desde la perspectiva del usuario.
-- `npm test` ejecuta la suite una vez; `npm run test:watch` inicia el modo interactivo.
-- GitHub Actions ejecuta tests, lint, typecheck y build en cada PR hacia `main` y en pushes a `main`.
+## CI
 
-## Privacidad
+`.github/workflows/ci.yml` ejecuta tests del importador Excel con Python 3.12, tests de aplicación, lint, typecheck y build con Node.js 22 en cada PR hacia `main` y en pushes a `main`.
 
-- No se publica la dirección residencial: solo “Maipú, Mendoza” y la coordinación del retiro por WhatsApp.
-- No se inventan horarios, precios, productos reales ni perfiles sociales.
-- El catálogo permanece vacío hasta cargar prendas reales verificadas.
+## Pendientes de validación humana
 
-## Estado de la entrega
+- Revisar que cada imagen corresponda a una prenda real ofrecida y autorizar su publicación.
+- Completar nombre, categoría, talle, condición, descripción, precio y disponibilidad reales.
+- Compartir la URL oficial de Instagram, si corresponde.
+- Confirmar las condiciones de entrega, retiro, cambios y devoluciones.
+- Autorizar la publicación comercial de cada ficha una vez verificada.
 
-- [x] Landing responsive con identidad visual verde bosque, oliva y crema.
-- [x] Catálogo tipado con estados disponible, reservado y vendido.
-- [x] Consultas por WhatsApp con mensaje personalizado por prenda.
-- [x] Instagram configurable sin URL ficticia.
-- [x] SEO básico y estructura accesible.
-- [x] Suite automatizada Vitest + Testing Library.
-- [x] CI de GitHub Actions para tests, lint, typecheck y build.
-- [x] Lint, typecheck y build ejecutados localmente en la rama candidata.
-- [x] QA visual local de la landing completa: catálogo vacío, sin inventario ficticio.
-- [ ] Pendientes del propietario: URL de Instagram, fotos y precios reales de prendas, y confirmación de modalidad/horarios de retiro.
+## Estado del PMV
+
+- [x] Landing responsive e identidad visual.
+- [x] 16 fichas preliminares con sus imágenes.
+- [x] Estados para fichas pendientes, disponibles, reservadas y vendidas.
+- [x] Consultas por WhatsApp para prendas confirmadas como disponibles.
+- [x] Entrega a domicilio y retiro coordinado descritos en la landing.
+- [x] Importador Excel `.xls` / `.xlsx` con previsualización, validación y protección contra sobrescritura.
+- [x] Tests, lint, typecheck y build configurados en CI.
+- [x] CI verde en el commit actual (run 46205326510).
+- [ ] QA visual y funcional de producción posterior a los últimos cambios.
+- [ ] Validación humana de fotos y datos comerciales.
