@@ -141,6 +141,6 @@ El repositorio no contiene actualmente `package-lock.json`; la instalación repr
 - [x] Entrega a domicilio y retiro coordinado descritos en la landing.
 - [x] Importador Excel `.xls` / `.xlsx` con previsualización, validación y protección contra sobrescritura.
 - [x] Tests, lint, typecheck y build configurados en CI.
-- [x] CI verde en el commit actual (run 46205326510).
+- [x] CI verificada en `main` (commit `b8e6b5c`, run `47454084315`).
 - [ ] QA visual y funcional de producción posterior a los últimos cambios.
 - [ ] Validación humana de fotos y datos comerciales.

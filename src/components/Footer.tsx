@@ -1,11 +1,11 @@
 import { site } from '@/data/site';
-import { Instagram, Mail } from 'lucide-react';
+import { Instagram, MapPin } from 'lucide-react';
 
 export default function Footer() {
   const waHref = `https://wa.me/${site.whatsappNumber}`;
 
   return (
-    <footer className="bg-forest-950 text-cream-200">
+    <footer id="contacto" className="bg-forest-950 text-cream-200">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
@@ -32,7 +32,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="inline-flex items-center gap-2 text-cream-300/80">
-                <Mail size={14} aria-hidden />
+                <MapPin size={14} aria-hidden />
                 {site.location}
               </li>
               <li>

@@ -11,6 +11,7 @@ describe('Catalog', () => {
     expect(screen.getAllByText('Datos pendientes')).toHaveLength(16);
     expect(screen.getAllByText('Precio pendiente')).toHaveLength(16);
     expect(screen.getAllByRole('img')).toHaveLength(16);
+    expect(screen.getByRole('img', { name: 'Imagen pendiente de validar para Prenda 01' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Consultar por esta prenda' })).not.toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Filtrar por categoría' })).not.toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Filtrar por talle' })).not.toBeInTheDocument();
