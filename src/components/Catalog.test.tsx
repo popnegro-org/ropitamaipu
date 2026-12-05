@@ -1,6 +1,8 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import Catalog from './Catalog';
+
+afterEach(() => cleanup());
 
 describe('Catalog', () => {
   it('renders the 13 approved products with their commercial information', () => {
