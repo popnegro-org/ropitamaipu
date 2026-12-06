@@ -61,9 +61,9 @@ export default function Footer() {
               Cómo comprar
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-cream-300/80">
-              Estamos preparando las fichas del catálogo. Escribinos por WhatsApp
-              para consultar novedades y coordinar la entrega a domicilio o el
-              retiro en Maipú.
+              Mirá las prendas publicadas en el catálogo. Para consultar disponibilidad,
+              medidas o coordinar la entrega a domicilio o el retiro en Maipú,
+              escribinos por WhatsApp.
             </p>
           </div>
         </div>
