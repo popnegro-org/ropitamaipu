@@ -16,7 +16,7 @@ describe('Catalog', () => {
     expect(screen.getByRole('heading', { name: 'Vestido negro con volados' })).toBeInTheDocument();
     expect(screen.getByText('Sweater tejido nórdico')).toBeInTheDocument();
     expect(screen.getAllByText(/25\.000/)).toHaveLength(2);
-    expect(screen.getByText('Talle M')).toBeInTheDocument();
+    expect(screen.getAllByText('Talle M')).toHaveLength(13);
     expect(screen.queryByText('Datos pendientes')).not.toBeInTheDocument();
     expect(screen.queryByText('Precio pendiente')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Mostrar solo disponibles')).toBeInTheDocument();
