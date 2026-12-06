@@ -5,9 +5,11 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -43,6 +45,7 @@ jobs:
             git add package-lock.json
             git commit -m "chore: synchronize npm lockfile"
             git push origin "HEAD:${GITHUB_HEAD_REF}"
+            gh workflow run ci.yml --ref "${GITHUB_HEAD_REF}"
           fi
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
