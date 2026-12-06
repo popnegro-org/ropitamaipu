@@ -7,9 +7,8 @@ export const site = {
   whatsappNumber: '5492616706710',
   whatsappDisplay: '+54 9 261 670-6710',
   instagram: {
-    // Dejar en null hasta que el propietario comparta la URL del perfil.
-    handle: null as string | null,
-    url: null as string | null,
+    handle: '@ropa.usada.maipu' as string | null,
+    url: 'https://www.instagram.com/ropa.usada.maipu/' as string | null,
   },
 };
 
