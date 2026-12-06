@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node --experimental-strip-types scripts/prerender-seo.mjs && node scripts/verify-seo-build.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist/server --emptyOutDir false && node --experimental-strip-types scripts/prerender-seo.mjs && node scripts/verify-seo-build.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
