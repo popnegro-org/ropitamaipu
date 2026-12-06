@@ -12,13 +12,13 @@ export default function Hero() {
           </p>
 
           <h1 className="mt-6 font-display text-5xl leading-[1.1] text-forest-900 sm:text-6xl">
-            Ropa usada,
+            Ropa usada en Maipú,
             <br />
             <span className="italic text-olive-600">nuevas oportunidades.</span>
           </h1>
 
           <p className="mt-6 max-w-md text-lg leading-relaxed text-forest-800/80">
-            Prendas de segunda mano elegidas una por una. Mirá el catálogo,
+            Prendas de segunda mano seleccionadas en Maipú, Mendoza. Mirá el catálogo,
             escribinos por WhatsApp y coordinamos cómo llegar a vos.
           </p>
 

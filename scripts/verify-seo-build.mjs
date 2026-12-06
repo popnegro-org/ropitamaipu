@@ -1,0 +1,10 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+assert.match(html,/<link rel="canonical" href="https:\/\/ropamaipu\.vercel\.app\//);
+assert.match(html,/<h1>Ropa usada en Maipú, Mendoza<\/h1>/);
+assert.equal((html.match(/<li><article><h3>/g)||[]).length,13,'13 prendas prerenderizadas');
+assert.equal((html.match(/type="application\/ld\+json"/g)||[]).length,2,'Organization e ItemList JSON-LD');
+assert.match(html,/<h2>Preguntas frecuentes sobre Ropa Maipú<\/h2>/);
+for(const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(match[1]);
+console.log('SEO build QA: canonical, H1, 13 prendas, 2 JSON-LD válidos y FAQ: PASS');
