@@ -10,6 +10,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-3">
           <div>
             <p className="font-display text-2xl text-cream-100">{site.name}</p>
+            <p className="mt-1 text-xs tracking-wide text-cream-300/70">{site.byline}</p>
             <p className="mt-3 text-sm leading-relaxed text-cream-300/80">
               {site.tagline}
             </p>
