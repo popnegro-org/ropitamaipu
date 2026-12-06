@@ -15,12 +15,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#inicio" className="flex items-center gap-3">
+        <a href="#inicio" className="flex items-center gap-3" aria-label={`${site.name} — Inicio`}>
           <span
             aria-hidden
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 font-display text-lg italic text-cream-100"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
           >
-            R
+            RM
           </span>
           <span className="font-display text-lg text-forest-900">
             {site.name}
@@ -31,10 +31,7 @@ export default function Navbar() {
           <ul className="flex items-center gap-8 text-sm text-forest-800">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="transition-colors hover:text-olive-600"
-                >
+                <a href={item.href} className="transition-colors hover:text-olive-600">
                   {item.label}
                 </a>
               </li>
@@ -48,7 +45,7 @@ export default function Navbar() {
               href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram de Ropero Circular"
+              aria-label="Instagram de Ropa Maipú by Ivana Racca"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-900/15 text-forest-800 transition-colors hover:bg-forest-800 hover:text-cream-100"
             >
               <Instagram size={16} />
