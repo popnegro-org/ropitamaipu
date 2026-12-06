@@ -1,5 +1,21 @@
-[stdout cut: the last 4000 of 4608 bytes]
-=> {
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X, Instagram } from 'lucide-react';
+import { site, whatsappLink, whatsappGeneralMessage } from '@/data/site';
+
+const navItems = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Catálogo', href: '#catalogo' },
+  { label: 'Comprar y entregas', href: '#comprar' },
+  { label: 'Contacto', href: '#contacto' },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
         toggleRef.current?.focus();
