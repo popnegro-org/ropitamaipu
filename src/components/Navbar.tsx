@@ -1,16 +1,108 @@
-²×hº×.¶Ø^•«-ãM4¡þµã†òµëÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH›]LH^VÌLH˜XÚÚ[™Ë]ÚYH^Y›Ü™\ÝNÎÛN^^ÈžÜÚ]K˜ž[[™_OÜÜ[‚ˆÜÜ[‚ˆØO‚‚ˆ˜]ˆ\šXK[X™[H“˜]™YØXÚpìÛˆš[˜Ú\[ˆÛ\ÜÓ˜[YOHšY[ˆY˜›ØÚÈ‚ˆ[Û\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\N^\ÛH^Y›Ü™\ÝN‚ˆÛ˜]’][\Ë›X\
+[stdout cut: the last 4000 of 4608 bytes]
+=> {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
 
-][JHOˆ
-ˆHÙ^O^Ú][Kš™YŸO‚ˆH™Y^Ú][Kš™YŸHÛ\ÜÓ˜[YOH˜[œÚ][Û‹XÛÛÜœÈÝ™\Ž^[Û]™KMŒ‚ˆÚ][K›X™[BˆØO‚ˆÛO‚ˆ
-J_BˆÝ[‚ˆÛ˜]‚‚ˆ]ˆÛ\ÜÓ˜[YOHšY[ˆ][\ËXÙ[\ˆØ\LÈY™›^‚ˆÜÚ]Kš[œÝYÜ˜[K\›	‰ˆ
-ˆBˆ™Y^ÜÚ]Kš[œÝYÜ˜[K\›Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆ\šXK[X™[^Ø[œÝYÜ˜[HH	ÜÚ]K™[˜[Y_XBˆÛ\ÜÓ˜[YOH™›^NHËNH][\ËXÙ[\ˆ\ÝYžKXÙ[\ˆ›Ý[™YY[›Ü™\ˆ›Ü™\‹Y›Ü™\ÝNLÌMH^Y›Ü™\ÝN˜[œÚ][Û‹XÛÛÜœÈÝ™\Ž˜™ËY›Ü™\ÝNÝ™\Ž^XÜ™X[KLL‚ˆ‚ˆ[œÝYÜ˜[HÚ^™O^ÌMŸHÏ‚ˆØO‚ˆ
-_BˆBˆ™Y^ÝÚ]Ø\[šÊÚ]Ø\Ù[™\˜[Y\ÜØYÙJ_Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆÛ\ÜÓ˜[YOHœ›Ý[™YY[™ËY›Ü™\ÝNMHKL‹H^\ÛH›Û[YY][H^XÜ™X[KLL˜[œÚ][Û‹XÛÛÜœÈÝ™\Ž˜™ËY›Ü™\ÝMÌ‚ˆ‚ˆ\ØÜšXš[›ÜÂˆØO‚ˆÙ]‚‚ˆ]Û‚ˆ™Y^ÝÙÙÛT™YŸBˆ\OH˜]Ûˆ‚ˆÛÛXÚÏ^Ê
-HOˆÙ]Ü[Š[Ü[Š_Bˆ\šXKY^[™Y^ÛÜ[ŸBˆ\šXKXÛÛ›ÛÏH›[Øš[K[˜]šYØ][Ûˆ‚ˆ\šXK[X™[^ÛÜ[ˆÈ	ÐÙ\œ˜\ˆY[°î‰Èˆ	ÐXœš\ˆY[°î‰ßBˆÛ\ÜÓ˜[YOH™›^LLËLL][\ËXÙ[\ˆ\ÝYžKXÙ[\ˆ›Ý[™YY[^Y›Ü™\ÝNLYšY[ˆ‚ˆ‚ˆÛÜ[ˆÈÚ^™O^ÌŒŸHÏˆˆY[HÚ^™O^ÌŒŸHÏŸBˆØ]Û‚ˆÙ]‚‚ˆÛÜ[ˆ	‰ˆ
-ˆ˜]‚ˆYH›[Øš[K[˜]šYØ][Ûˆ‚ˆ\šXK[X™[H“˜]™YØXÚpìÛˆpìÝš[‚ˆÛ\ÜÓ˜[YOH˜›Ü™\‹]›Ü™\‹Y›Ü™\ÝNLÌL™ËXÜ™X[KLLYšY[ˆ‚ˆ‚ˆ[Û\ÜÓ˜[YOHœÜXÙK^KLHMˆKM‚ˆÛ˜]’][\Ë›X\
+  return (
+    <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
+        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={undefined}>
+          <span
+            aria-hidden
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
+          >
+            RM
+          </span>
+          <span className="flex min-w-0 max-w-[190px] flex-col leading-tight sm:max-w-none">
+            <span className="font-display text-sm text-forest-900 sm:text-lg">{site.name}</span>
+            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/80 sm:text-xs">{site.byline}</span>
+          </span>
+        </a>
 
-][JHOˆ
-ˆHÙ^O^Ú][Kš™YŸO‚ˆBˆ™Y^Ú][Kš™YŸBˆÛÛXÚÏ^Ê
-HOˆÙ]Ü[Š˜[ÙJ_BˆÛ\ÜÓ˜[YOH˜›ØÚÈ›Ý[™Y[ÈLÈKL‹H^Y›Ü™\ÝNL˜[œÚ][Û‹XÛÛÜœÈÝ™\Ž˜™ËY›Ü™\ÝML‚ˆ‚ˆÚ][K›X™[BˆØO‚ˆÛO‚ˆ
-J_BˆHÛ\ÜÓ˜[YOHœLÈ‚ˆBˆ™Y^ÝÚ]Ø\[šÊÚ]Ø\Ù[™\˜[Y\ÜØYÙJ_Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆÛ\ÜÓ˜[YOH˜›ØÚÈ›Ý[™YY[™ËY›Ü™\ÝNMHKLÈ^XÙ[\ˆ^\ÛH›Û[YY][H^XÜ™X[KLL‚ˆ‚ˆ\ØÜšXš[›ÜÈÜˆÚ]Ð\ˆØO‚ˆÛO‚ˆÝ[‚ˆÛ˜]‚ˆ
-_BˆÚXY\‚ˆ
-NÂŸB
+        <nav aria-label="NavegaciÃ³n principal" className="hidden md:block">
+          <ul className="flex items-center gap-8 text-sm text-forest-800">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="transition-colors hover:text-olive-600">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          {site.instagram.url && (
+            <a
+              href={site.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram de ${site.fullName}`}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-900/15 text-forest-800 transition-colors hover:bg-forest-800 hover:text-cream-100"
+            >
+              <Instagram size={16} />
+            </a>
+          )}
+          <a
+            href={whatsappLink(whatsappGeneralMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-forest-800 px-5 py-2.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700"
+          >
+            Escribinos
+          </a>
+        </div>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? 'Cerrar menÃº' : 'Abrir menÃº'}
+          className="flex h-10 w-10 items-center justify-center rounded-full text-forest-900 md:hidden"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          id="mobile-navigation"
+          aria-label="NavegaciÃ³n mÃ³vil"
+          className="border-t border-forest-900/10 bg-cream-100 md:hidden"
+        >
+          <ul className="space-y-1 px-6 py-4">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-3 py-2.5 text-forest-900 transition-colors hover:bg-forest-50"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-3">
+              <a
+                href={whatsappLink(whatsappGeneralMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-full bg-forest-800 px-5 py-3 text-center text-sm font-medium text-cream-100"
+              >
+                Escribinos por WhatsApp
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
