@@ -45,7 +45,7 @@ export default function Catalog() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive-700">Catálogo</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-forest-900 sm:text-5xl">Nuestro catálogo</h2>
-            <p className="mt-3 text-forest-800/70" aria-live="polite">
+            <p className="mt-3 text-forest-800" aria-live="polite">
               {garments.length} {garments.length === 1 ? 'prenda en catálogo' : 'prendas en catálogo'} · {availableCount} disponibles.
             </p>
             {garments.length > 0 && availableCount === 0 && (
@@ -86,7 +86,7 @@ export default function Catalog() {
                   )}
                   {availableSizes.length > 1 && (
                     <div role="group" aria-label="Filtrar por talle" className="flex items-center gap-2">
-                      <span className="mr-1 text-xs uppercase tracking-[0.15em] text-forest-800/60">Talle</span>
+                      <span className="mr-1 text-xs uppercase tracking-[0.15em] text-forest-800">Talle</span>
                       {availableSizes.map((size) => (
                         <button key={size} type="button" onClick={() => setActiveSize(size)} aria-pressed={activeSize === size}
                           className={`h-9 min-w-9 rounded-full px-2 text-sm transition-colors ${activeSize === size ? 'bg-olive-600 text-cream-100' : 'border border-forest-900/15 text-forest-800 hover:border-olive-600'}`}>
