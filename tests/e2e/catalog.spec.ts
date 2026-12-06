@@ -1,80 +1,59 @@
-²×hº×.¶Ø^•«-ãM4¡ş9ã†òµë›ÜœËœ\Ú
-	Ü™\ÜÛœÙKœİ]\Ê
-_H	Ü™\ÜÛœÙK\›
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
-_X
-NÈJNÂˆ]ØZ]YÙK™ÛİÊ	ËÉÊNÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	ÚXY[™ÉËÈ˜[YNˆÔ›ÜH\ØYH[ˆXZ\0î‹Y]˜\ÈÜÜ[šYY\ËÈJJKĞ™Uš\ÚX›J
-NÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	ÚXY[™ÉËÈ˜[YNˆ	ÓY\İ›ÈØ]0è[ÙÛÉÈJJKĞ™Uš\ÚX›J
-NÂˆ]ØZ]^Xİ
-YÙK›ØØ]ÜŠ	ÈØØ][ÙÛÈ\XÛIÊJKÒ]™PÛİ[
-LÊNÂ‚ˆÛÛœİ›ÙXİ[XYÙ\ÈHYÙK›ØØ]ÜŠ	ÈØØ][ÙÛÈ\XÛH[YÉÊNÂˆ]ØZ]^Xİ
-›ÙXİ[XYÙ\ÊKÒ]™PÛİ[
-LÊNÂˆ›Üˆ
-][™^HÈ[™^]ØZ]›ÙXİ[XYÙ\Ë˜Ûİ[
+test('catalog, brand, responsive layouts, and all product images work', async ({ page }) => {
+  const pageErrors: string[] = [];
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('response', (response) => { if (response.status() >= 400) consoleErrors.push(`${response.status()} ${response.url()}`); });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Ropa usada en MaipÃº, nuevas oportunidades/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nuestro catÃ¡logo' })).toBeVisible();
+  await expect(page.locator('#catalogo article')).toHaveCount(13);
 
-NÈ[™^
-ÏHJHÂˆÛÛœİ[XYÙHH›ÙXİ[XYÙ\Ë›
-[™^
-NÂˆ]ØZ]^Xİ
-[XYÙJKÒ]™P]šX]J	ÜÜ˜ÉË×ÙXœ	ÊNÂˆ]ØZ][XYÙKœØÜ›Û[ÕšY]ÒY“™YYY
+  const productImages = page.locator('#catalogo article img');
+  await expect(productImages).toHaveCount(13);
+  for (let index = 0; index < await productImages.count(); index += 1) {
+    const image = productImages.nth(index);
+    await expect(image).toHaveAttribute('src', /\.webp$/);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  }
 
-NÂˆ]ØZ]^XİœÛ
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(page.getByText('Ropa MaipÃº', { exact: true }).first()).toBeVisible();
+  }
 
+  const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');
+  await expect(productWhatsappLinks).toHaveCount(13);
+  await expect(page.locator('a[href^="https://wa.me/5492616706710"]')).toHaveCount(17);
+  await expect(page.locator('a[href="https://www.instagram.com/ropa.usada.maipu/"]').first()).toHaveAttribute('target', '_blank');
+  await expect(page.getByRole('heading', { name: 'Antes de elegir tu prÃ³xima prenda' })).toBeVisible();
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors, consoleErrors.join('\n')).toEqual([]);
+});
 
-HOˆ[XYÙK™]˜[X]J
-[[Y[ˆS[XYÙQ[[Y[
-HOˆ[[Y[˜ÛÛ\]H	‰ˆ[[Y[›˜]\˜[ÚYˆ
-JKĞ™JYJNÂˆB‚ˆ›Üˆ
-ÛÛœİÚYÙˆÌÌŒÎLMJHÂˆ]ØZ]YÙKœÙ]šY]ÜÜÚ^™JÈÚYZYÚˆLJNÂˆ]ØZ]^XİœÛ
+test('mobile navigation supports keyboard dismissal and in-page links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Abrir menÃº' });
+  await expect(toggle).toHaveAttribute('aria-controls', 'mobile-navigation');
+  await toggle.click();
+  await expect(page.getByRole('navigation', { name: 'NavegaciÃ³n mÃ³vil' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('navigation', { name: 'NavegaciÃ³n mÃ³vil' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Abrir menÃº' })).toBeFocused();
+  await page.getByRole('button', { name: 'Abrir menÃº' }).click();
+  await page.getByRole('navigation', { name: 'NavegaciÃ³n mÃ³vil' }).getByRole('link', { name: 'CatÃ¡logo' }).click();
+  await expect(page.getByRole('navigation', { name: 'NavegaciÃ³n mÃ³vil' })).toHaveCount(0);
+  await expect(page).toHaveURL(/#catalogo$/);
+});
 
-
-HOˆYÙK™]˜[X]J
-
-HOˆØİ[Y[™Øİ[Y[[[Y[œØÜ›ÛÚY
-JKĞ™S\ÜÕ[“Ü‘\]X[
-ÚY
-NÂˆ]ØZ]^Xİ
-YÙK™Ù]U^
-	Ô›ÜHXZ\0î‰ËÈ^XİˆYHJK™š\œİ
-
-JKĞ™Uš\ÚX›J
-NÂˆB‚ˆÛÛœİ›ÙXİÚ]Ø\[šÜÈHYÙK›ØØ]ÜŠ	ÈØØ][ÙÛÈVÚ™Y—HšÎ‹ËİØK›YKÍMLŒMÌÌL—IÊNÂˆ]ØZ]^Xİ
-›ÙXİÚ]Ø\[šÜÊKÒ]™PÛİ[
-LÊNÂˆ]ØZ]^Xİ
-YÙK›ØØ]ÜŠ	ØVÚ™Y—HšÎ‹ËİØK›YKÍMLŒMÌÌL—IÊJKÒ]™PÛİ[
-MÊNÂˆ]ØZ]^Xİ
-YÙK›ØØ]ÜŠ	ØVÚ™YHšÎ‹ËİİİËš[œİYÜ˜[K˜ÛÛKÜ›ÜK\ØYK›XZ\KÈ—IÊK™š\œİ
-
-JKÒ]™P]šX]J	İ\™Ù]	Ë	×Ø›[šÉÊNÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	ÚXY[™ÉËÈ˜[YNˆ	Ğ[\ÈH[YÚ\ˆH°ìŞ[XH™[™IÈJJKĞ™Uš\ÚX›J
-NÂˆ^Xİ
-YÙQ\œ›ÜœÊKÑ\]X[
-×JNÂˆ^Xİ
-ÛÛœÛÛQ\œ›ÜœËÛÛœÛÛQ\œ›ÜœËš›Ú[Š	×‰ÊJKÑ\]X[
-×JNÂŸJNÂ‚\İ
-	Û[Øš[H˜]šYØ][Ûˆİ\ÜÈÙ^X›Ø\™\ÛZ\ÜØ[[™[‹\YÙH[šÜÉË\Ş[˜È
-ÈYÙHJHOˆÂˆ]ØZ]YÙKœÙ]šY]ÜÜÚ^™JÈÚYˆÎLZYÚˆJNÂˆ]ØZ]YÙK™ÛİÊ	ËÉÊNÂˆÛÛœİÙÙÛHHYÙK™Ù]T›ÛJ	Ø]Û‰ËÈ˜[YNˆ	ĞXœš\ˆY[°î‰ÈJNÂˆ]ØZ]^Xİ
-ÙÙÛJKÒ]™P]šX]J	Ø\šXKXÛÛ›ÛÉË	Û[Øš[K[˜]šYØ][Û‰ÊNÂˆ]ØZ]ÙÙÛK˜ÛXÚÊ
-NÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	Û˜]šYØ][Û‰ËÈ˜[YNˆ	Ó˜]™YØXÚpìÛˆpìİš[	ÈJJKĞ™Uš\ÚX›J
-NÂˆ]ØZ]YÙKšÙ^X›Ø\™œ™\ÜÊ	Ñ\ØØ\IÊNÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	Û˜]šYØ][Û‰ËÈ˜[YNˆ	Ó˜]™YØXÚpìÛˆpìİš[	ÈJJKÒ]™PÛİ[
-
-NÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	Ø]Û‰ËÈ˜[YNˆ	ĞXœš\ˆY[°î‰ÈJJKĞ™Q›Øİ\ÙY
-
-NÂˆ]ØZ]YÙK™Ù]T›ÛJ	Ø]Û‰ËÈ˜[YNˆ	ĞXœš\ˆY[°î‰ÈJK˜ÛXÚÊ
-NÂˆ]ØZ]YÙK™Ù]T›ÛJ	Û˜]šYØ][Û‰ËÈ˜[YNˆ	Ó˜]™YØXÚpìÛˆpìİš[	ÈJK™Ù]T›ÛJ	Û[šÉËÈ˜[YNˆ	ĞØ]0è[ÙÛÉÈJK˜ÛXÚÊ
-NÂˆ]ØZ]^Xİ
-YÙK™Ù]T›ÛJ	Û˜]šYØ][Û‰ËÈ˜[YNˆ	Ó˜]™YØXÚpìÛˆpìİš[	ÈJJKÒ]™PÛİ[
-
-NÂˆ]ØZ]^Xİ
-YÙJKÒ]™UT“
-ÈØØ][ÙÛÉÊNÂŸJNÂ‚\İ
-	ÜYÙH\È›È]]ÛX]YĞĞQÈ‹ŒHPHš[Û][ÛœÉË\Ş[˜È
-ÈYÙHJHOˆÂˆ]ØZ]YÙKœÙ]šY]ÜÜÚ^™JÈÚYˆÎLZYÚˆJNÂˆ]ØZ]YÙK™ÛİÊ	ËÉÊNÂˆÛÛœİ™\İ[ÈH]ØZ]™]È^PZ[\ŠÈYÙHJKÚ]YÜÊÉİØØYÌ˜IË	İØØYÌ˜XIË	İØØYÌŒXIË	İØØYÌŒXXI×JK˜[˜[^™J
-NÂˆ^Xİ
-™\İ[Ëš[Û][ÛœÊKÑ\]X[
-×JNÂŸJNÂ
+test('page has no automated WCAG 2.1 AA violations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(results.violations).toEqual([]);
+});
