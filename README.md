@@ -4,7 +4,7 @@ Landing comercial de **Ropero Circular**, emprendimiento de ropa usada y prendas
 
 - Eslogan: *Ropa usada, nuevas oportunidades.*
 - WhatsApp: [+54 9 261 670-6710](https://wa.me/5492616706710)
-- Instagram: pendiente de configurar.
+- Instagram: [@ropa.usada.maipu](https://www.instagram.com/ropa.usada.maipu/).
 - Sitio: https://ropitamaipu.vercel.app
 
 ## Alcance actual
@@ -97,7 +97,7 @@ Los atributos comerciales opcionales deben agregarse solo cuando estén confirma
 ## Integraciones
 
 - **WhatsApp:** enlaces `wa.me` con mensajes prearmados. No existe integración con WhatsApp Business API ni registro automático de consultas.
-- **Instagram:** no conectado. `handle` y `url` permanecen en `null` hasta recibir el perfil oficial.
+- **Instagram:** perfil oficial configurado: [@ropa.usada.maipu](https://www.instagram.com/ropa.usada.maipu/). El enlace se centraliza en `src/data/site.ts`.
 - **Vercel:** hosting y despliegue del frontend.
 - **GitHub Actions:** tests, lint, typecheck y build.
 - **Backend / base de datos / pagos:** no incluidos en este PMV.
@@ -128,7 +128,7 @@ El repositorio no contiene actualmente `package-lock.json`; la instalación repr
 
 - Revisar que cada imagen corresponda a una prenda real ofrecida y autorizar su publicación.
 - Completar nombre, categoría, talle, condición, descripción, precio y disponibilidad reales.
-- Compartir la URL oficial de Instagram, si corresponde.
+- [x] Configurar la URL oficial de Instagram compartida por el propietario.
 - Confirmar las condiciones de entrega, retiro, cambios y devoluciones.
 - Autorizar la publicación comercial de cada ficha una vez verificada.
 
