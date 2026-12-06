@@ -15,14 +15,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#inicio" className="flex items-center gap-3" aria-label={`${site.name} — Inicio`}>
+        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={`${site.name} — Inicio`}>
           <span
             aria-hidden
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
           >
             RM
           </span>
-          <span className="font-display text-lg text-forest-900">
+          <span className="min-w-0 max-w-[190px] font-display text-sm leading-tight text-forest-900 sm:max-w-none sm:text-lg">
             {site.name}
           </span>
         </a>
