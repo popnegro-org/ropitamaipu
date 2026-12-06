@@ -10,7 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "predev": "node --experimental-strip-types scripts/optimize-images.mjs",
+    "prebuild": "node --experimental-strip-types scripts/optimize-images.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "lucide-react": "^0.446.0",
@@ -18,7 +21,9 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.9.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
@@ -32,6 +37,7 @@
     "globals": "^15.9.0",
     "jsdom": "^27.0.0",
     "postcss": "^8.4.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.3.0",

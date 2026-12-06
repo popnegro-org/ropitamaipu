@@ -49,7 +49,13 @@ const preliminaryGarments: Garment[] = photoFiles.map((file, index) => ({
 }));
 
 // El catálogo importado reemplaza las fichas preliminares cuando contiene registros.
-export const garments: Garment[] = importedGarments.length > 0 ? importedGarments : preliminaryGarments;
+function optimizedImageUrl(imageUrl: string): string {
+  if (!imageUrl || !imageUrl.startsWith('/prendas/')) return imageUrl;
+  return imageUrl.replace(/^\/prendas\/(.+)\.(?:jpe?g|png)$/i, '/optimized/$1.webp');
+}
+
+export const garments: Garment[] = (importedGarments.length > 0 ? importedGarments : preliminaryGarments)
+  .map((garment) => ({ ...garment, imageUrl: optimizedImageUrl(garment.imageUrl) }));
 
 export function garmentWhatsappMessage(garment: Garment): string {
   return [

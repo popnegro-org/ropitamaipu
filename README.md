@@ -17,14 +17,15 @@ Las fotografías y los datos publicados deben mantenerse sincronizados con el in
 
 ## Stack
 
-Vite + React + TypeScript + Tailwind CSS. Tests con Vitest y Testing Library. Despliegue en Vercel y CI en GitHub Actions.
+Vite + React + TypeScript + Tailwind CSS. Tests unitarios con Vitest y Testing Library, QA de navegador con Playwright y auditoría de accesibilidad con axe-core. Despliegue en Vercel y CI en GitHub Actions.
 
 ## Arquitectura
 
 - `src/data/site.ts`: identidad de marca, datos comerciales y configuración de Instagram.
 - `src/data/garments.ts`: modelo tipado, estados y catálogo editable.
 - `src/components`: navegación, portada, catálogo, compra, información y contacto.
-- `public/prendas/`: fotografías utilizadas por las fichas del catálogo.
+- `public/prendas/`: fotografías originales utilizadas como fuente del catálogo.
+- `scripts/optimize-images.mjs`: genera variantes WebP de hasta 1200×1600 para servir imágenes optimizadas sin alterar los originales. Las variantes se generan automáticamente antes de `dev` y `build`, y no se versionan.
 
 ## Actualizar el catálogo
 
@@ -113,6 +114,7 @@ Los atributos comerciales opcionales deben agregarse solo cuando estén confirma
 npm ci
 npm run dev
 npm test
+npm run test:e2e
 npm run lint
 npm run typecheck
 npm run build
@@ -122,7 +124,7 @@ El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones rep
 
 ## CI
 
-`.github/workflows/ci.yml` ejecuta tests del importador Excel con Python 3.12, tests de aplicación, lint, typecheck y build con Node.js 22 en cada PR hacia `main` y en pushes a `main`.
+`.github/workflows/ci.yml` ejecuta tests del importador Excel con Python 3.12, tests unitarios, lint, typecheck, build, Chromium/Playwright, validación responsive de 320/390/1440 px y auditoría WCAG 2.1 AA con axe-core en cada PR hacia `main` y en pushes a `main`.
 
 ## Pendientes de validación humana
 
@@ -140,5 +142,7 @@ El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones rep
 - [x] Importador Excel `.xls` / `.xlsx` con previsualización, validación y protección contra sobrescritura.
 - [x] Tests, lint, typecheck y build configurados en CI.
 - [x] CI con `npm ci`, tests, lint, typecheck y build.
+- [x] Variantes WebP automáticas para las 13 prendas (compresión verificada durante el build).
+- [x] QA de navegador con carga de imágenes, responsive, navegación móvil y axe-core.
 - [x] QA funcional del catálogo en navegador: 13 fichas renderizadas y enlaces de consulta individual a WhatsApp.
 - [ ] Validación humana de fotos y datos comerciales.

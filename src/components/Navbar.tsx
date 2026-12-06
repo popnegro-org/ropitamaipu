@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Instagram } from 'lucide-react';
 import { site, whatsappLink, whatsappGeneralMessage } from '@/data/site';
 
@@ -11,11 +11,24 @@ const navItems = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={`${site.fullName} — Inicio`}>
+        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={undefined}>
           <span
             aria-hidden
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
@@ -24,7 +37,7 @@ export default function Navbar() {
           </span>
           <span className="flex min-w-0 max-w-[190px] flex-col leading-tight sm:max-w-none">
             <span className="font-display text-sm text-forest-900 sm:text-lg">{site.name}</span>
-            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/70 sm:text-xs">{site.byline}</span>
+            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/80 sm:text-xs">{site.byline}</span>
           </span>
         </a>
 
@@ -63,9 +76,11 @@ export default function Navbar() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
           className="flex h-10 w-10 items-center justify-center rounded-full text-forest-900 md:hidden"
         >
@@ -75,6 +90,7 @@ export default function Navbar() {
 
       {open && (
         <nav
+          id="mobile-navigation"
           aria-label="Navegación móvil"
           className="border-t border-forest-900/10 bg-cream-100 md:hidden"
         >

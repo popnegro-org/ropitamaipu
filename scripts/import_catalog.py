@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Importa productos desde Excel al catálogo estático de Ropero Circular.
+"""Importa productos desde Excel al catálogo estático de Ropa Maipú.
 
 Por seguridad, la ejecución predeterminada solo valida y previsualiza. Para escribir
 el archivo consumido por la web se requieren --apply y --overwrite explícitos.
