@@ -71,7 +71,7 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-cream-100/10 pt-6">
           <p className="text-xs text-cream-300/60">
-            © {new Date().getFullYear()} {site.name}. Maipú, Mendoza, Argentina.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {site.name}. Maipú, Mendoza, Argentina.
           </p>
         </div>
       </div>
