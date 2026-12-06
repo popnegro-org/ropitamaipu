@@ -1,29 +1,86 @@
-²×hº×.¶Ø^•«-ãM4¡þ:ãÆòµëP\œÏÎˆ[X™\ŽÂˆ[XYÙU\›ˆÝš[™ÎÂˆ]˜Z[Xš[]NˆØ\›Y[]˜Z[Xš[]NÂŸB‚™^ÜÛÛœÝØ]YÛÜšY\ÎˆØ\›Y[Ø]YÛÜžV×HHÂˆ	Õ™\ÝYÜÉË	Ð›\Ø\ÈHØ[Z\Ø\ÉË	ÐXœšYÛÜÉË	Ô[[Û™\ÉË	Ñ˜[\ÉË	ÕZšYÜÉË—NÂ‚‹ËÈ\È›ÝÙÜ˜Y°ëX\ÈH™\Ü[ÈÙH\Ø[ˆ0î›šXØ[Y[HÚH›È^H[˜H[\ÜXÚpìÛˆHØ]0è[ÙÛË‚˜ÛÛœÝÝÑš[\ÈHÂˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÍ\ÛŒÍ\ÛŒÍ\ÛŒšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÎNNNNNNKšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWØ™Ù™N™Ù™N™Ù‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙž™Ž]™ž™Ž]™ž™‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙYY›^Y™YY›^Y™YY›KšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙžžžšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÚ[MYÝ[MYÝ[MYËšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛZŒ]ÛZŒ]ÛZŒ]šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛZÞž]ÛZÞž]ÛZÞ‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛŒÚY]M›ŒÚY]M›ŒÚYKšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÞŒÝžŒÝžŒÝšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÞ]šZž]šZž]šKšœYÉËˆ	Ø›\ØKX[X\š[K\X›XËšœYÉËˆ	Ø›\ØKX›Ü™0ìËYš[KšœYÉËˆ	ÛZ[šY˜[KYÜš\ËšœYÉËˆ	Û]\ØÝ[ÜØKX›[˜ØK\Ø\šØ[žKšœYÉË—NÂ‚˜ÛÛœÝ™[[Z[˜\žQØ\›Y[ÎˆØ\›Y[×HHÝÑš[\Ë›X\
+import { importedGarments } from './garments.imported';
 
-š[K[™^
-HOˆ
-ÂˆYˆËIÔÝš[™Ê[™^
-ÈJKœYÝ\
-Ë	Ì	Ê_Xˆ˜[YNˆ™[™H	ÔÝš[™Ê[™^
-ÈJKœYÝ\
-‹	Ì	Ê_Xˆ[XYÙU\›ˆÜ™[™\ËÉÙ[˜ÛÙUT’PÛÛ\Û™[
-š[J_Xˆ]˜Z[Xš[]Nˆ	Ü[™[™ÉËˆ›Ý\Îˆ	Ò[™›Ü›XXÚpìÛˆ[™Y[HHÛÛ\]\ˆH˜[Y\‹‰ËŸJJNÂ‚‹ËÈ[Ø]0è[ÙÛÈ[\ÜYÈ™Y[\^˜H\ÈšXÚ\È™[[Z[˜\™\ÈÝX[™ÈÛÛY[™H™YÚ\Ý›ÜË‚™[˜Ý[ÛˆÜ[Z^™Y[XYÙU\›
-[XYÙU\›ˆÝš[™ÊNˆÝš[™ÈÂˆYˆ
-Z[XYÙU\›Z[XYÙU\›œÝ\ÕÚ]
-	ËÜ™[™\ËÉÊJH™]\›ˆ[XYÙU\›Âˆ™]\›ˆ[XYÙU\›œ™\XÙJ×—Ü™[™\×ÊŠÊWŠÎšœOÙß™ÊIÚK	ËÛÜ[Z^™YÉKÙXœ	ÊNÂŸB‚™^ÜÛÛœÝØ\›Y[ÎˆØ\›Y[×HH
-[\ÜYØ\›Y[Ë›[™ÝˆÈ[\ÜYØ\›Y[Èˆ™[[Z[˜\žQØ\›Y[ÊBˆ›X\
+export type GarmentCategory = 'Vestidos' | 'Blusas y camisas' | 'Abrigos' | 'Pantalones' | 'Faldas' | 'Tejidos';
+export type GarmentSize = 'S' | 'M' | 'L' | 'XL';
+export type GarmentAvailability = 'available' | 'reserved' | 'sold' | 'pending';
 
-Ø\›Y[
-HOˆ
-È‹‹™Ø\›Y[[XYÙU\›ˆÜ[Z^™Y[XYÙU\›
-Ø\›Y[š[XYÙU\›
-HJJNÂ‚™^Ü[˜Ý[ÛˆØ\›Y[Ú]Ø\Y\ÜØYÙJØ\›Y[ˆØ\›Y[
-NˆÝš[™ÈÂˆ™]\›ˆÂˆ	ð¨RÛK›ÜHXZ\0îˆIËˆšHH	ÙØ\›Y[›˜[Y_H
-ðìÙYÛÈ	ÙØ\›Y[šYIÙØ\›Y[œÚ^™HÈ[H	ÙØ\›Y[œÚ^™_Xˆ	ÉßJK˜ˆ	ð¯ÔÙ°ëX[ˆÛÛ\\\›YHH[™›Ü›XXÚpìÛˆHÛÛ™š\›X\ˆÝH\ÜÛšXš[YYÉËˆKš›Ú[Š	È	ÊNÂŸB‚™^Ü[\™˜XÙHØ\›Y[š[\œÈÂˆØ]YÛÜžOÎˆØ\›Y[Ø]YÛÜžH	ÕÙ\ÉÎÂˆÚ^™OÎˆØ\›Y[Ú^™H	ÕÙÜÉÎÂˆÛ›P]˜Z[X›OÎˆ›ÛÛX[ŽÂˆ]Y\žOÎˆÝš[™ÎÂŸB‚™^Ü[˜Ý[Ûˆš[\‘Ø\›Y[Ê][\ÎˆØ\›Y[×Kš[\œÎˆØ\›Y[š[\œÊNˆØ\›Y[×HÂˆÛÛœÝ\›HHš[\œËœ]Y\žOËš[J
-KÓØØ[SÝÙ\Ø\ÙJ	Ù\ËPT‰ÊHÏÈ	ÉÎÂ‚ˆ™]\›ˆ][\Ë™š[\Š
-Ø\›Y[
-HOˆÂˆYˆ
-š[\œË˜Ø]YÛÜžH	‰ˆš[\œË˜Ø]YÛÜžHOOH	ÕÙ\ÉÈ	‰ˆØ\›Y[˜Ø]YÛÜžHOOHš[\œË˜Ø]YÛÜžJH™]\›ˆ˜[ÙNÂˆYˆ
-š[\œËœÚ^™H	‰ˆš[\œËœÚ^™HOOH	ÕÙÜÉÈ	‰ˆØ\›Y[œÚ^™HOOHš[\œËœÚ^™JH™]\›ˆ˜[ÙNÂˆYˆ
-š[\œË›Û›P]˜Z[X›H	‰ˆØ\›Y[˜]˜Z[Xš[]HOOH	Ø]˜Z[X›IÊH™]\›ˆ˜[ÙNÂˆYˆ
-\›H	‰ˆVÙØ\›Y[›˜[YKØ\›Y[››Ý\ÈÏÈ	ÉËØ\›Y[˜Ø]YÛÜžHÏÈ	ÉËØ\›Y[šYBˆš›Ú[Š	È	ÊKÓØØ[SÝÙ\Ø\ÙJ	Ù\ËPT‰ÊKš[˜ÛY\Ê\›JJH™]\›ˆ˜[ÙNÂˆ™]\›ˆYNÂˆJNÂŸB
+export interface Garment {
+  id: string;
+  name: string;
+  category?: GarmentCategory;
+  size?: GarmentSize;
+  condition?: 'Impecable' | 'Muy bueno' | 'Bueno';
+  notes?: string;
+  priceArs?: number;
+  imageUrl: string;
+  availability: GarmentAvailability;
+}
+
+export const categories: GarmentCategory[] = [
+  'Vestidos', 'Blusas y camisas', 'Abrigos', 'Pantalones', 'Faldas', 'Tejidos',
+];
+
+// Las fotografÃ­as de respaldo se usan Ãºnicamente si no hay una importaciÃ³n de catÃ¡logo.
+const photoFiles = [
+  'Gemini_Generated_Image_5sn0d35sn0d35sn0.jpeg',
+  'Gemini_Generated_Image_8lx5998lx5998lx5.jpeg',
+  'Gemini_Generated_Image_bgdje8bgdje8bgdj.jpeg',
+  'Gemini_Generated_Image_dbzf9vdbzf9vdbzf.jpeg',
+  'Gemini_Generated_Image_eefmyfeefmyfeefm.jpeg',
+  'Gemini_Generated_Image_fzttntfzttntfztt.jpeg',
+  'Gemini_Generated_Image_im5gv4im5gv4im5g.jpeg',
+  'Gemini_Generated_Image_mj1tlgmj1tlgmj1t.jpeg',
+  'Gemini_Generated_Image_mj7zywmj7zywmj7z.jpeg',
+  'Gemini_Generated_Image_n3ieu6n3ieu6n3ie.jpeg',
+  'Gemini_Generated_Image_xb3tjvxb3tjvxb3t.jpeg',
+  'Gemini_Generated_Image_xmvihjxmvihjxmvi.jpeg',
+  'blusa-amarilla-public.jpeg',
+  'blusa-bordÃ³-fim.jpeg',
+  'minifalda-gris.jpeg',
+  'musculosa-blanca-sarkany.jpeg',
+];
+
+const preliminaryGarments: Garment[] = photoFiles.map((file, index) => ({
+  id: `RC-${String(index + 1).padStart(3, '0')}`,
+  name: `Prenda ${String(index + 1).padStart(2, '0')}`,
+  imageUrl: `/prendas/${encodeURIComponent(file)}`,
+  availability: 'pending',
+  notes: 'InformaciÃ³n pendiente de completar y validar.',
+}));
+
+// El catÃ¡logo importado reemplaza las fichas preliminares cuando contiene registros.
+function optimizedImageUrl(imageUrl: string): string {
+  if (!imageUrl || !imageUrl.startsWith('/prendas/')) return imageUrl;
+  return imageUrl.replace(/^\/prendas\/(.+)\.(?:jpe?g|png)$/i, '/optimized/$1.webp');
+}
+
+export const garments: Garment[] = (importedGarments.length > 0 ? importedGarments : preliminaryGarments)
+  .map((garment) => ({ ...garment, imageUrl: optimizedImageUrl(garment.imageUrl) }));
+
+export function garmentWhatsappMessage(garment: Garment): string {
+  return [
+    'Â¡Hola, Ropa MaipÃº!',
+    `Vi la ${garment.name} (cÃ³digo ${garment.id}${garment.size ? `, talle ${garment.size}` : ''}).`,
+    'Â¿PodrÃ­an compartirme la informaciÃ³n y confirmar su disponibilidad?',
+  ].join(' ');
+}
+
+export interface GarmentFilters {
+  category?: GarmentCategory | 'Todas';
+  size?: GarmentSize | 'Todos';
+  onlyAvailable?: boolean;
+  query?: string;
+}
+
+export function filterGarments(items: Garment[], filters: GarmentFilters): Garment[] {
+  const term = filters.query?.trim().toLocaleLowerCase('es-AR') ?? '';
+
+  return items.filter((garment) => {
+    if (filters.category && filters.category !== 'Todas' && garment.category !== filters.category) return false;
+    if (filters.size && filters.size !== 'Todos' && garment.size !== filters.size) return false;
+    if (filters.onlyAvailable && garment.availability !== 'available') return false;
+    if (term && ![garment.name, garment.notes ?? '', garment.category ?? '', garment.id]
+      .join(' ').toLocaleLowerCase('es-AR').includes(term)) return false;
+    return true;
+  });
+}
