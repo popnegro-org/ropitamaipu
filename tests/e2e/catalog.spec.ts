@@ -1,10 +1,21 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('server-rendered content is available before JavaScript runs', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, nuevas oportunidades/ })).toBeVisible();
+  await expect(page.locator('#catalogo article')).toHaveCount(13);
+  await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
+  await context.close();
+});
+
 test('catalog, brand, responsive layouts, and all product images work', async ({ page }) => {
   const pageErrors: string[] = [];
   const consoleErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('response', (response) => { if (response.status() >= 400) consoleErrors.push(`${response.status()} ${response.url()}`); });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, nuevas oportunidades/ })).toBeVisible();
@@ -26,8 +37,7 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
     await expect(page.getByText('Ropa Maipú', { exact: true }).first()).toBeVisible();
   }
 
-  const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');
-  await expect(productWhatsappLinks).toHaveCount(13);
+  const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');  await expect(productWhatsappLinks).toHaveCount(13);
   await expect(page.locator('a[href^="https://wa.me/5492616706710"]')).toHaveCount(17);
   await expect(page.locator('a[href="https://www.instagram.com/ropa.usada.maipu/"]').first()).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
