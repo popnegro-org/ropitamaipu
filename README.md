@@ -1,5 +1,62 @@
-[stdout cut: the last 4000 of 7159 bytes]
-o después de revisar el resumen y corregir errores, generar el módulo que consume el catálogo:
+# Ropa Maipú — Sitio web PMV
+
+Landing comercial de **Ropa Maipú** (by Ivana Racca), emprendimiento de ropa usada y prendas de segunda mano de Maipú, Mendoza, Argentina.
+
+- Eslogan: *Ropa usada, nuevas oportunidades.*
+- WhatsApp: [+54 9 261 670-6710](https://wa.me/5492616706710)
+- Instagram: [@ropa.usada.maipu](https://www.instagram.com/ropa.usada.maipu/).
+- Sitio: https://ropamaipu.vercel.app
+
+## Alcance actual
+
+PMV estático para presentar el emprendimiento, mostrar el catálogo publicado y derivar consultas a WhatsApp. No incluye backend, base de datos, carrito, pagos ni autenticación.
+
+El catálogo publicado contiene 13 prendas (códigos RC-001 a RC-013), con fotografías, categorías, talle, condición, descripción, precio y disponibilidad importados desde el inventario validado. En el estado actual, las 13 prendas figuran como disponibles. Antes de cambiar precios o disponibilidad, confirmar la información comercial vigente con el propietario.Las fotografías y los datos publicados deben mantenerse sincronizados con el inventario real. Si una prenda deja de estar disponible, actualizar su estado antes de continuar ofreciendo consultas individuales.
+
+## Stack
+
+Vite + React + TypeScript + Tailwind CSS. Tests unitarios con Vitest y Testing Library, QA de navegador con Playwright y auditoría de accesibilidad con axe-core. Despliegue en Vercel y CI en GitHub Actions.
+
+## Arquitectura
+
+- `src/data/site.ts`: identidad de marca, datos comerciales y configuración de Instagram.
+- `src/data/garments.ts`: modelo tipado, estados y catálogo editable.
+- `src/components`: navegación, portada, catálogo, compra, información y contacto.
+- `public/prendas/`: fotografías originales utilizadas como fuente del catálogo.
+- `scripts/optimize-images.mjs`: genera variantes WebP de hasta 1200×1600 para servir imágenes optimizadas sin alterar los originales. Las variantes se generan automáticamente antes de `dev` y `build`, y no se versionan.
+
+## Actualizar el catálogo
+### Importación desde Excel (.xls / .xlsx)
+
+El importador está en `scripts/import_catalog.py` y admite encabezados en español o inglés. Columnas reconocidas:
+
+| Campo | Obligatorio | Encabezados habituales |
+|---|---:|---|
+| ID | Sí | Código, SKU |
+| Nombre | Sí | Prenda |
+| Imagen | Sí | Foto, URL imagen |
+| Categoría | No | Categoría |
+| Talle | No | Talle, Talla |
+| Condición | No | Condición, Estado de conservación |
+| Descripción | No | Notas, Observaciones |
+| Precio | No | Precio ARS || Disponibilidad | No | Disponibilidad |
+
+Categorías, talles, condiciones y estados deben coincidir con los valores permitidos en el modelo. Si la disponibilidad está vacía, se importa como `pending`. Las imágenes locales deben existir dentro de `public/prendas/`; también se aceptan URLs HTTPS.
+
+Instalar la dependencia del importador:
+
+```bash
+python -m pip install -r requirements-import.txt
+```
+
+Primero ejecutar una previsualización (no modifica archivos):
+
+```bash
+python scripts/import_catalog.py productos.xls
+# También admite .xlsx y selección de hoja:python scripts/import_catalog.py productos.xlsx --hoja Inventario
+```
+
+Solo después de revisar el resumen y corregir errores, generar el módulo que consume el catálogo:
 
 ```bash
 python scripts/import_catalog.py productos.xls --apply --overwrite
@@ -10,8 +67,7 @@ La escritura reemplaza `src/data/garments.imported.ts`; requiere ambos flags exp
 Pruebas del importador:
 
 ```bash
-python -m unittest discover -s scripts -p 'test_*.py'
-```
+python -m unittest discover -s scripts -p 'test_*.py'```
 
 ### Edición manual
 
@@ -25,8 +81,7 @@ Editar `src/data/garments.ts` cuando no se use Excel. Cada prenda utiliza el sig
   size: 'M',                       // S | M | L | XL
   condition: 'Muy bueno',          // Impecable | Muy bueno | Bueno
   notes: 'Descripción comprobada.',
-  priceArs: 15000,                 // opcional; precio confirmado en ARS
-  imageUrl: '/prendas/foto.jpeg',  // imagen revisada y existente
+  priceArs: 15000,                 // opcional; precio confirmado en ARS  imageUrl: '/prendas/foto.jpeg',  // imagen revisada y existente
   availability: 'available',      // available | reserved | sold | pending
 }
 ```
@@ -41,7 +96,6 @@ Los atributos comerciales opcionales deben agregarse solo cuando estén confirma
 - **GitHub Actions:** tests, lint, typecheck y build.
 - **Backend / base de datos / pagos:** no incluidos en este PMV.
 - **Analítica:** no configurada en el código actual.
-
 ## Configuración comercial
 
 `src/data/site.ts` contiene el nombre de marca, número de WhatsApp, ubicación general y enlaces sociales. No agregar dirección residencial ni horarios no confirmados. La entrega a domicilio y el retiro se coordinan previamente por WhatsApp.
@@ -55,8 +109,7 @@ npm test
 npm run test:e2e
 npm run lint
 npm run typecheck
-npm run build
-```
+npm run build```
 
 El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones reproducibles utilizar `npm ci`; evitar `npm install` en CI.
 
@@ -71,7 +124,6 @@ El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones rep
 - Autorizar la publicación comercial de cada ficha una vez verificada.
 
 ## Estado del PMV
-
 - [x] Landing responsive e identidad visual.
 - [x] 13 prendas publicadas con sus imágenes, datos comerciales y estado disponible.
 - [x] Estados para fichas pendientes, disponibles, reservadas y vendidas.
