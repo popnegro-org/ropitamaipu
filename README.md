@@ -1,6 +1,6 @@
-# Ropa Maipú by Ivana Racca — Sitio web PMV
+# Ropa Maipú — Sitio web PMV
 
-Landing comercial de **Ropa Maipú by Ivana Racca**, emprendimiento de ropa usada y prendas de segunda mano de Maipú, Mendoza, Argentina.
+Landing comercial de **Ropa Maipú** (by Ivana Racca), emprendimiento de ropa usada y prendas de segunda mano de Maipú, Mendoza, Argentina.
 
 - Eslogan: *Ropa usada, nuevas oportunidades.*
 - WhatsApp: [+54 9 261 670-6710](https://wa.me/5492616706710)
