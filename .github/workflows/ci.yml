@@ -33,7 +33,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache: npm
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
       - name: Run automated tests
