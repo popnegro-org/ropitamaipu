@@ -5,6 +5,7 @@ import HowToBuy from '@/components/HowToBuy';
 import InfoSection from '@/components/InfoSection';
 import InstagramSection from '@/components/InstagramSection';
 import Footer from '@/components/Footer';
+import FaqSection from '@/components/FaqSection';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Catalog />
         <HowToBuy />
         <InfoSection />
+        <FaqSection />
         <InstagramSection />
       </main>
       <Footer />

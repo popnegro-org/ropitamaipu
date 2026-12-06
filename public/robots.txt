@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ropamaipu.vercel.app/sitemap.xml
