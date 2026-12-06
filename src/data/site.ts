@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Ropero Circular',
+  name: 'Ropa Maipú by Ivana Racca',
   tagline: 'Ropa usada, nuevas oportunidades.',
   description:
     'Ropa usada y prendas de segunda mano en Maipú, Mendoza. Elegí lo tuyo y coordinamos la entrega: envío a domicilio o retiro coordinado por WhatsApp.',
@@ -17,4 +17,4 @@ export function whatsappLink(message: string): string {
 }
 
 export const whatsappGeneralMessage =
-  '¡Hola! Vengo del sitio web de Ropero Circular y quiero hacer una consulta.';
+  '¡Hola! Vengo del sitio web de Ropa Maipú by Ivana Racca y quiero hacer una consulta.';
