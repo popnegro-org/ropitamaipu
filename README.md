@@ -1,11 +1,11 @@
-# Ropero Circular — Sitio web PMV
+# Ropa Maipú by Ivana Racca — Sitio web PMV
 
-Landing comercial de **Ropero Circular**, emprendimiento de ropa usada y prendas de segunda mano de Maipú, Mendoza, Argentina.
+Landing comercial de **Ropa Maipú by Ivana Racca**, emprendimiento de ropa usada y prendas de segunda mano de Maipú, Mendoza, Argentina.
 
 - Eslogan: *Ropa usada, nuevas oportunidades.*
 - WhatsApp: [+54 9 261 670-6710](https://wa.me/5492616706710)
 - Instagram: [@ropa.usada.maipu](https://www.instagram.com/ropa.usada.maipu/).
-- Sitio: https://ropitamaipu.vercel.app
+- Sitio: https://ropamaipu.vercel.app
 
 ## Alcance actual
 
@@ -21,7 +21,7 @@ Vite + React + TypeScript + Tailwind CSS. Tests con Vitest y Testing Library. De
 
 ## Arquitectura
 
-- `src/data/site.ts`: datos comerciales y configuración de Instagram.
+- `src/data/site.ts`: identidad de marca, datos comerciales y configuración de Instagram.
 - `src/data/garments.ts`: modelo tipado, estados y catálogo editable.
 - `src/components`: navegación, portada, catálogo, compra, información y contacto.
 - `public/prendas/`: fotografías utilizadas por las fichas del catálogo.
@@ -105,7 +105,7 @@ Los atributos comerciales opcionales deben agregarse solo cuando estén confirma
 
 ## Configuración comercial
 
-`src/data/site.ts` contiene el número de WhatsApp, ubicación general y enlaces sociales. No agregar dirección residencial ni horarios no confirmados. La entrega a domicilio y el retiro se coordinan previamente por WhatsApp.
+`src/data/site.ts` contiene el nombre de marca, número de WhatsApp, ubicación general y enlaces sociales. No agregar dirección residencial ni horarios no confirmados. La entrega a domicilio y el retiro se coordinan previamente por WhatsApp.
 
 ## Comandos
 
@@ -140,6 +140,5 @@ El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones rep
 - [x] Importador Excel `.xls` / `.xlsx` con previsualización, validación y protección contra sobrescritura.
 - [x] Tests, lint, typecheck y build configurados en CI.
 - [x] CI con `npm ci`, tests, lint, typecheck y build.
-- [x] CI verificada para el commit `0ee54db` (run `47607855597`).
 - [x] QA funcional del catálogo en navegador: 13 fichas renderizadas y enlaces de consulta individual a WhatsApp.
 - [ ] Validación humana de fotos y datos comerciales.
