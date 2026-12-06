@@ -23,10 +23,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#catalogo"
-              className="rounded-full bg-forest-800 px-7 py-3.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700"
-            >
+            <a href="#catalogo" className="rounded-full bg-forest-800 px-7 py-3.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700">
               Ver el catálogo
             </a>
             <a
@@ -42,21 +39,15 @@ export default function Hero() {
         </div>
 
         <div className="relative hidden lg:block">
-          <div
-            aria-hidden
-            className="absolute -top-8 -left-8 h-full w-full rounded-t-full bg-olive-200/60"
-          />
+          <div aria-hidden className="absolute -top-8 -left-8 h-full w-full rounded-t-full bg-olive-200/60" />
           <div className="relative flex h-[480px] flex-col items-center justify-center rounded-t-full border border-forest-900/10 bg-gradient-to-b from-cream-50 to-olive-100 shadow-[0_30px_60px_-30px_rgba(31,48,40,0.35)]">
-            <span className="font-display text-7xl italic text-forest-800">R</span>
+            <span className="font-display text-6xl font-semibold tracking-tight text-forest-800">RM</span>
             <p className="mt-4 max-w-[220px] text-center text-sm leading-relaxed text-forest-800/70">
               Cada prenda tiene una historia.
               <br />
               La próxima es tuya.
             </p>
-            <div
-              aria-hidden
-              className="mt-6 h-px w-16 bg-olive-500/40"
-            />
+            <div aria-hidden className="mt-6 h-px w-16 bg-olive-500/40" />
             <p className="mt-6 text-xs uppercase tracking-[0.25em] text-olive-700">
               Segunda mano · Circular
             </p>
