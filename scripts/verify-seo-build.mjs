@@ -4,6 +4,8 @@ const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(html,/<link rel="canonical" href="https:\/\/ropamaipu\.vercel\.app\//);
 assert.match(html,/<h1>Ropa usada en Maipú, Mendoza<\/h1>/);
 assert.equal((html.match(/<li><article><h3>/g)||[]).length,13,'13 prendas prerenderizadas');
+assert.equal((html.match(/decoding="async"/g)||[]).length,13,'13 imágenes con decodificación asíncrona');
+assert.equal((html.match(/width="480" height="640"/g)||[]).length,13,'13 imágenes con dimensiones explícitas');
 assert.equal((html.match(/type="application\/ld\+json"/g)||[]).length,2,'Organization e ItemList JSON-LD');
 assert.match(html,/<h2>Preguntas frecuentes sobre Ropa Maipú<\/h2>/);
 for(const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(match[1]);

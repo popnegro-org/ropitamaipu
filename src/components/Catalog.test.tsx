@@ -11,7 +11,11 @@ describe('Catalog', () => {
     expect(screen.getByRole('heading', { name: 'Nuestro catálogo' })).toBeInTheDocument();
     expect(screen.getByText('13 prendas en catálogo · 13 disponibles.')).toBeInTheDocument();
     expect(screen.queryByText(/Estamos verificando la información de las prendas/)).not.toBeInTheDocument();
-    expect(screen.getAllByRole('img')).toHaveLength(13);
+    const productImages = screen.getAllByRole('img');
+    expect(productImages).toHaveLength(13);
+    expect(productImages.every((image) => image.getAttribute('loading') === 'lazy')).toBe(true);
+    expect(productImages.every((image) => image.getAttribute('decoding') === 'async')).toBe(true);
+    expect(productImages.every((image) => image.getAttribute('width') === '480' && image.getAttribute('height') === '640')).toBe(true);
     expect(screen.getAllByRole('link', { name: 'Consultar por esta prenda' })).toHaveLength(13);
     expect(screen.getByRole('heading', { name: 'Vestido negro con volados' })).toBeInTheDocument();
     expect(screen.getByText('Sweater tejido nórdico')).toBeInTheDocument();

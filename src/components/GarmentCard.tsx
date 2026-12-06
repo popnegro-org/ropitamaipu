@@ -17,7 +17,7 @@ export default function GarmentCard({ garment }: { garment: Garment }) {
       <article className="overflow-hidden rounded-2xl border border-forest-900/10 bg-cream-50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(31,48,40,0.4)]">
         <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-olive-50">
           {garment.imageUrl ? (
-            <img src={garment.imageUrl} alt={isPending ? `Imagen pendiente de validar para ${garment.name}` : `Prenda ${garment.name}`} loading="lazy" className="h-full w-full object-cover" />
+            <img src={garment.imageUrl} alt={isPending ? `Imagen pendiente de validar para ${garment.name}` : `Prenda ${garment.name}`} loading="lazy" decoding="async" width={480} height={640} className="h-full w-full object-cover" />
           ) : (
             <div className="flex flex-col items-center gap-3 text-olive-700/70" aria-label="Fotografía pendiente">
               <Shirt size={42} strokeWidth={1} aria-hidden />
