@@ -1,10 +1,86 @@
-²×hº×.¶Ø^•«-ãM4¡ÿyãÆòµëY[›ÈY[›Âˆ›İ\Îˆ	Ñ\ØÜš\ÚpìÛˆÛÛ\›Ø˜YK‰ËˆšXÙP\œÎˆMLËÈÜÚ[Û˜[È™XÚ[ÈÛÛ™š\›XYÈ[ˆT”Âˆ[XYÙU\›ˆ	ËÜ™[™\ËÙ›İËšœYÉËËÈ[XYÙ[ˆ™]š\ØYHH^\İ[Bˆ]˜Z[Xš[]Nˆ	Ø]˜Z[X›IËËÈ]˜Z[X›H™\Ù\™YÛÛ[™[™ÂŸB˜‚“ÜÈ]šX]ÜÈÛÛY\˜ÚX[\ÈÜÚ[Û˜[\ÈX™[ˆYÜ™YØ\œÙHÛÛÈİX[™È\İ0ê[ˆÛÛ™š\›XYÜËˆ\˜H[˜HšXÚHpî›ˆ›È˜[YYKX[[™\ˆ]˜Z[Xš[]Nˆ	Ü[™[™ÉØH›È[™[\ˆ]ÜË‚‚ˆÈÈ[YÜ˜XÚ[Û™\Â‚‹H
-Š•Ú]Ğ\ŠŠˆ[›XÙ\ÈØK›YXÛÛˆY[œØZ™\È™X\›XYÜËˆ›È^\İH[YÜ˜XÚpìÛˆÛÛˆÚ]Ğ\\Ú[™\ÜÈTHšH™YÚ\İ›È]]Ûpè]XÛÈHÛÛœİ[\Ë‚‹H
-Š’[œİYÜ˜[NŠŠˆ\™š[ÙšXÚX[ÛÛ™šYİ\˜YÎˆĞ›ÜK\ØYK›XZ\WJÎ‹ËİİİËš[œİYÜ˜[K˜ÛÛKÜ›ÜK\ØYK›XZ\KÊKˆ[[›XÙHÙHÙ[˜[^˜H[ˆÜ˜ËÙ]KÜÚ]KØ‚‹H
-Š•™\˜Ù[ŠŠˆÜİ[™ÈH\ÜYYİYH[œ›Û[™‚‹H
-Š‘Ú]XˆXİ[ÛœÎŠŠˆ\İË[\XÚXÚÈHZ[‚‹H
-Š˜XÚÙ[™È˜\ÙHH]ÜÈÈYÛÜÎŠŠˆ›È[˜ÛZYÜÈ[ˆ\İHU‹‚‹H
-Š[˜[0ë]XØNŠŠˆ›ÈÛÛ™šYİ\˜YH[ˆ[ğìÙYÛÈXİX[‚‚ˆÈÈÛÛ™šYİ\˜XÚpìÛˆÛÛY\˜ÚX[‚˜Ü˜ËÙ]KÜÚ]KØÛÛY[™H[›ÛXœ™HHX\˜ØK°î›Y\›ÈHÚ]Ğ\XšXØXÚpìÛˆÙ[™\˜[H[›XÙ\ÈÛØÚX[\Ëˆ›ÈYÜ™YØ\ˆ\™XØÚpìÛˆ™\ÚY[˜ÚX[šHÜ˜\š[ÜÈ›ÈÛÛ™š\›XYÜËˆH[™YØHHÛZXÚ[[ÈH[™]\›ÈÙHÛÛÜ™[˜[ˆ™]šX[Y[HÜˆÚ]Ğ\‚‚ˆÈÈÛÛX[™ÜÂ‚˜˜\Ú›œHÚB›œH[ˆ]‚›œH\İ›œH[ˆ\İ™L™B›œH[ˆ[›œH[ˆ\XÚXÚÂ›œH[ˆZ[˜‚‘[™\ÜÚ]Üš[È[˜Û^YHXÚØYÙK[ØÚËšœÛÛ˜
-ØÚÙš[HŒÊKˆ\˜H[œİ[XÚ[Û™\È™\›ÙXÚX›\È][^˜\ˆœHÚXÈ]š]\ˆœH[œİ[[ˆÒK‚‚ˆÈÈÒB‚˜™Ú]X‹İÛÜšÙ›İÜËØÚK[[Z™Xİ]H\İÈ[[\ÜYÜˆ^Ù[ÛÛˆ]ÛˆËŒL‹\İÈ[š]\š[ÜË[\XÚXÚËZ[Ú›ÛZ][KÔ^]ÜšYÚ˜[YXÚpìÛˆ™\ÜÛœÚ]™HHÌŒÌÎLÌMH]Y]Ü°ëXHĞĞQÈ‹ŒHPHÛÛˆ^KXÛÜ™H[ˆØYHˆXÚXHXZ[˜H[ˆ\Ú\ÈHXZ[˜‚‚ˆÈÈ[™Y[\ÈH˜[YXÚpìÛˆ[X[˜B‚‹HŞHÛÛ™šYİ\˜\ˆHT“ÙšXÚX[H[œİYÜ˜[HÛÛ\\YHÜˆ[›ÜY]\š[Ë‚‹HÛÛ™š\›X\ˆ\ÈÛÛ™XÚ[Û™\ÈH[™YØK™]\›ËØ[Xš[ÜÈH]›ÛXÚ[Û™\Ë‚‹H]]Üš^˜\ˆHX›XØXÚpìÛˆÛÛY\˜ÚX[HØYHšXÚH[˜H™^ˆ™\šYšXØYK‚‚ˆÈÈ\İYÈ[U‚‚‹HŞH[™[™È™\ÜÛœÚ]™HHY[YYš\İX[‚‹HŞHLÈ™[™\ÈX›XØY\ÈÛÛˆİ\È[pèYÙ[™\Ë]ÜÈÛÛY\˜ÚX[\ÈH\İYÈ\ÜÛšX›K‚‹HŞH\İYÜÈ\˜HšXÚ\È[™Y[\Ë\ÜÛšX›\Ë™\Ù\˜Y\ÈH™[™Y\Ë‚‹HŞHÛÛœİ[\ÈÜˆÚ]Ğ\\˜H™[™\ÈÛÛ™š\›XY\ÈÛÛ[È\ÜÛšX›\Ë‚‹HŞH[™YØHHÛZXÚ[[ÈH™]\›ÈÛÛÜ™[˜YÈ\ØÜš]ÜÈ[ˆH[™[™Ë‚‹HŞH[\ÜYÜˆ^Ù[ØÈŞÛÛˆ™]š\İX[^˜XÚpìÛ‹˜[YXÚpìÛˆH›İXØÚpìÛˆÛÛ˜HÛØœ™\ØÜš]\˜K‚‹HŞH\İË[\XÚXÚÈHZ[ÛÛ™šYİ\˜YÜÈ[ˆÒK‚‹HŞHÒHÛÛˆœHÚX\İË[\XÚXÚÈHZ[‚‹HŞH˜\šX[\ÈÙX”]]Ûpè]XØ\È\˜H\ÈLÈ™[™\È
-ÛÛ\™\ÚpìÛˆ™\šYšXØYH\˜[H[Z[
-K‚‹HŞHPHH˜]™YØYÜˆÛÛˆØ\™ØHH[pèYÙ[™\Ë™\ÜÛœÚ]™K˜]™YØXÚpìÛˆpìİš[H^KXÛÜ™K‚‹HŞHPH[˜Ú[Û˜[[Ø]0è[ÙÛÈ[ˆ˜]™YØYÜˆLÈšXÚ\È™[™\š^˜Y\ÈH[›XÙ\ÈHÛÛœİ[H[™]šYX[HÚ]Ğ\‚‹HÈH˜[YXÚpìÛˆ[X[˜HH›İÜÈH]ÜÈÛÛY\˜ÚX[\Ë‚
+[stdout cut: the last 4000 of 7159 bytes]
+o despuÃ©s de revisar el resumen y corregir errores, generar el mÃ³dulo que consume el catÃ¡logo:
+
+```bash
+python scripts/import_catalog.py productos.xls --apply --overwrite
+```
+
+La escritura reemplaza `src/data/garments.imported.ts`; requiere ambos flags explÃ­citos. El catÃ¡logo importado reemplaza el conjunto de prendas publicado en la aplicaciÃ³n. Revisar el resumen del importador y confirmar nombres, fotografÃ­as, precios y disponibilidad antes de integrar/publicar el archivo generado. No usar valores estimados.
+
+Pruebas del importador:
+
+```bash
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+### EdiciÃ³n manual
+
+Editar `src/data/garments.ts` cuando no se use Excel. Cada prenda utiliza el siguiente modelo:
+
+```ts
+{
+  id: 'RC-001',                    // identificador Ãºnico
+  name: 'Nombre real de la prenda',
+  category: 'Vestidos',            // atributo confirmado
+  size: 'M',                       // S | M | L | XL
+  condition: 'Muy bueno',          // Impecable | Muy bueno | Bueno
+  notes: 'DescripciÃ³n comprobada.',
+  priceArs: 15000,                 // opcional; precio confirmado en ARS
+  imageUrl: '/prendas/foto.jpeg',  // imagen revisada y existente
+  availability: 'available',      // available | reserved | sold | pending
+}
+```
+
+Los atributos comerciales opcionales deben agregarse solo cuando estÃ©n confirmados. Para una ficha aÃºn no validada, mantener `availability: 'pending'` y no inventar datos.
+
+## Integraciones
+
+- **WhatsApp:** enlaces `wa.me` con mensajes prearmados. No existe integraciÃ³n con WhatsApp Business API ni registro automÃ¡tico de consultas.
+- **Instagram:** perfil oficial configurado: [@ropa.usada.maipu](https://www.instagram.com/ropa.usada.maipu/). El enlace se centraliza en `src/data/site.ts`.
+- **Vercel:** hosting y despliegue del frontend.
+- **GitHub Actions:** tests, lint, typecheck y build.
+- **Backend / base de datos / pagos:** no incluidos en este PMV.
+- **AnalÃ­tica:** no configurada en el cÃ³digo actual.
+
+## ConfiguraciÃ³n comercial
+
+`src/data/site.ts` contiene el nombre de marca, nÃºmero de WhatsApp, ubicaciÃ³n general y enlaces sociales. No agregar direcciÃ³n residencial ni horarios no confirmados. La entrega a domicilio y el retiro se coordinan previamente por WhatsApp.
+
+## Comandos
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run test:e2e
+npm run lint
+npm run typecheck
+npm run build
+```
+
+El repositorio incluye `package-lock.json` (lockfile v3). Para instalaciones reproducibles utilizar `npm ci`; evitar `npm install` en CI.
+
+## CI
+
+`.github/workflows/ci.yml` ejecuta tests del importador Excel con Python 3.12, tests unitarios, lint, typecheck, build, Chromium/Playwright, validaciÃ³n responsive de 320/390/1440 px y auditorÃ­a WCAG 2.1 AA con axe-core en cada PR hacia `main` y en pushes a `main`.
+
+## Pendientes de validaciÃ³n humana
+
+- [x] Configurar la URL oficial de Instagram compartida por el propietario.
+- Confirmar las condiciones de entrega, retiro, cambios y devoluciones.
+- Autorizar la publicaciÃ³n comercial de cada ficha una vez verificada.
+
+## Estado del PMV
+
+- [x] Landing responsive e identidad visual.
+- [x] 13 prendas publicadas con sus imÃ¡genes, datos comerciales y estado disponible.
+- [x] Estados para fichas pendientes, disponibles, reservadas y vendidas.
+- [x] Consultas por WhatsApp para prendas confirmadas como disponibles.
+- [x] Entrega a domicilio y retiro coordinado descritos en la landing.
+- [x] Importador Excel `.xls` / `.xlsx` con previsualizaciÃ³n, validaciÃ³n y protecciÃ³n contra sobrescritura.
+- [x] Tests, lint, typecheck y build configurados en CI.
+- [x] CI con `npm ci`, tests, lint, typecheck y build.
+- [x] Variantes WebP automÃ¡ticas para las 13 prendas (compresiÃ³n verificada durante el build).
+- [x] QA de navegador con carga de imÃ¡genes, responsive, navegaciÃ³n mÃ³vil y axe-core.
+- [x] QA funcional del catÃ¡logo en navegador: 13 fichas renderizadas y enlaces de consulta individual a WhatsApp.
+- [ ] ValidaciÃ³n humana de fotos y datos comerciales.
