@@ -6,7 +6,7 @@ const steps = [
     icon: Sparkles,
     title: '1. Explorá las prendas',
     description:
-      'Estamos preparando las fichas del catálogo. Los talles, precios y detalles se publicarán cuando estén confirmados.',
+      'Revisá las fotos, talles, estados y precios publicados en cada ficha. Si necesitás una medida o un detalle adicional, consultanos por WhatsApp.',
   },
   {
     icon: MessageCircle,
