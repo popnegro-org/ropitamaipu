@@ -25,3 +25,9 @@ dist-ssr
 # Python
 __pycache__/
 *.py[cod]
+
+# Generated responsive catalog image variants
+/public/optimized/
+
+test-results/
+playwright-report/

@@ -1,108 +1,16 @@
-import { useState } from 'react';
-import { Menu, X, Instagram } from 'lucide-react';
-import { site, whatsappLink, whatsappGeneralMessage } from '@/data/site';
+²×hº×.¶Ø^•«-ãM4¡şµã†òµëÜÜ[‚ˆÜ[ˆÛ\ÜÓ˜[YOH›]LH^VÌLH˜XÚÚ[™Ë]ÚYH^Y›Ü™\İNÎÛN^^ÈÜÚ]K˜[[™_OÜÜ[‚ˆÜÜ[‚ˆØO‚‚ˆ˜]ˆ\šXK[X™[H“˜]™YØXÚpìÛˆš[˜Ú\[ˆÛ\ÜÓ˜[YOHšY[ˆY˜›ØÚÈ‚ˆ[Û\ÜÓ˜[YOH™›^][\ËXÙ[\ˆØ\N^\ÛH^Y›Ü™\İN‚ˆÛ˜]’][\Ë›X\
 
-const navItems = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'CatÃ¡logo', href: '#catalogo' },
-  { label: 'Comprar y entregas', href: '#comprar' },
-  { label: 'Contacto', href: '#contacto' },
-];
+][JHOˆ
+ˆHÙ^O^Ú][Kš™YŸO‚ˆH™Y^Ú][Kš™YŸHÛ\ÜÓ˜[YOH˜[œÚ][Û‹XÛÛÜœÈİ™\^[Û]™KMŒ‚ˆÚ][K›X™[BˆØO‚ˆÛO‚ˆ
+J_Bˆİ[‚ˆÛ˜]‚‚ˆ]ˆÛ\ÜÓ˜[YOHšY[ˆ][\ËXÙ[\ˆØ\LÈY™›^‚ˆÜÚ]Kš[œİYÜ˜[K\›	‰ˆ
+ˆBˆ™Y^ÜÚ]Kš[œİYÜ˜[K\›Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆ\šXK[X™[^Ø[œİYÜ˜[HH	ÜÚ]K™[˜[Y_XBˆÛ\ÜÓ˜[YOH™›^NHËNH][\ËXÙ[\ˆ\İYKXÙ[\ˆ›İ[™YY[›Ü™\ˆ›Ü™\‹Y›Ü™\İNLÌMH^Y›Ü™\İN˜[œÚ][Û‹XÛÛÜœÈİ™\˜™ËY›Ü™\İNİ™\^XÜ™X[KLL‚ˆ‚ˆ[œİYÜ˜[HÚ^™O^ÌMŸHÏ‚ˆØO‚ˆ
+_BˆBˆ™Y^İÚ]Ø\[šÊÚ]Ø\Ù[™\˜[Y\ÜØYÙJ_Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆÛ\ÜÓ˜[YOHœ›İ[™YY[™ËY›Ü™\İNMHKL‹H^\ÛH›Û[YY][H^XÜ™X[KLL˜[œÚ][Û‹XÛÛÜœÈİ™\˜™ËY›Ü™\İMÌ‚ˆ‚ˆ\ØÜšXš[›ÜÂˆØO‚ˆÙ]‚‚ˆ]Û‚ˆ™Y^İÙÙÛT™YŸBˆ\OH˜]Ûˆ‚ˆÛÛXÚÏ^Ê
+HOˆÙ]Ü[Š[Ü[Š_Bˆ\šXKY^[™Y^ÛÜ[ŸBˆ\šXKXÛÛ›ÛÏH›[Øš[K[˜]šYØ][Ûˆ‚ˆ\šXK[X™[^ÛÜ[ˆÈ	ĞÙ\œ˜\ˆY[°î‰Èˆ	ĞXœš\ˆY[°î‰ßBˆÛ\ÜÓ˜[YOH™›^LLËLL][\ËXÙ[\ˆ\İYKXÙ[\ˆ›İ[™YY[^Y›Ü™\İNLYšY[ˆ‚ˆ‚ˆÛÜ[ˆÈÚ^™O^ÌŒŸHÏˆˆY[HÚ^™O^ÌŒŸHÏŸBˆØ]Û‚ˆÙ]‚‚ˆÛÜ[ˆ	‰ˆ
+ˆ˜]‚ˆYH›[Øš[K[˜]šYØ][Ûˆ‚ˆ\šXK[X™[H“˜]™YØXÚpìÛˆpìİš[‚ˆÛ\ÜÓ˜[YOH˜›Ü™\‹]›Ü™\‹Y›Ü™\İNLÌL™ËXÜ™X[KLLYšY[ˆ‚ˆ‚ˆ[Û\ÜÓ˜[YOHœÜXÙK^KLHMˆKM‚ˆÛ˜]’][\Ë›X\
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={`${site.fullName} â€” Inicio`}>
-          <span
-            aria-hidden
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
-          >
-            RM
-          </span>
-          <span className="flex min-w-0 max-w-[190px] flex-col leading-tight sm:max-w-none">
-            <span className="font-display text-sm text-forest-900 sm:text-lg">{site.name}</span>
-            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/70 sm:text-xs">{site.byline}</span>
-          </span>
-        </a>
-
-        <nav aria-label="NavegaciÃ³n principal" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm text-forest-800">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-olive-600">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          {site.instagram.url && (
-            <a
-              href={site.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram de ${site.fullName}`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-forest-900/15 text-forest-800 transition-colors hover:bg-forest-800 hover:text-cream-100"
-            >
-              <Instagram size={16} />
-            </a>
-          )}
-          <a
-            href={whatsappLink(whatsappGeneralMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-forest-800 px-5 py-2.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700"
-          >
-            Escribinos
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label={open ? 'Cerrar menÃº' : 'Abrir menÃº'}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-forest-900 md:hidden"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {open && (
-        <nav
-          aria-label="NavegaciÃ³n mÃ³vil"
-          className="border-t border-forest-900/10 bg-cream-100 md:hidden"
-        >
-          <ul className="space-y-1 px-6 py-4">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-forest-900 transition-colors hover:bg-forest-50"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-3">
-              <a
-                href={whatsappLink(whatsappGeneralMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-full bg-forest-800 px-5 py-3 text-center text-sm font-medium text-cream-100"
-              >
-                Escribinos por WhatsApp
-              </a>
-            </li>
-          </ul>
-        </nav>
-      )}
-    </header>
-  );
-}
+][JHOˆ
+ˆHÙ^O^Ú][Kš™YŸO‚ˆBˆ™Y^Ú][Kš™YŸBˆÛÛXÚÏ^Ê
+HOˆÙ]Ü[Š˜[ÙJ_BˆÛ\ÜÓ˜[YOH˜›ØÚÈ›İ[™Y[ÈLÈKL‹H^Y›Ü™\İNL˜[œÚ][Û‹XÛÛÜœÈİ™\˜™ËY›Ü™\İML‚ˆ‚ˆÚ][K›X™[BˆØO‚ˆÛO‚ˆ
+J_BˆHÛ\ÜÓ˜[YOHœLÈ‚ˆBˆ™Y^İÚ]Ø\[šÊÚ]Ø\Ù[™\˜[Y\ÜØYÙJ_Bˆ\™Ù]H—Ø›[šÈ‚ˆ™[H››ÛÜ[™\ˆ›Ü™Y™\œ™\ˆ‚ˆÛ\ÜÓ˜[YOH˜›ØÚÈ›İ[™YY[™ËY›Ü™\İNMHKLÈ^XÙ[\ˆ^\ÛH›Û[YY][H^XÜ™X[KLL‚ˆ‚ˆ\ØÜšXš[›ÜÈÜˆÚ]Ğ\ˆØO‚ˆÛO‚ˆİ[‚ˆÛ˜]‚ˆ
+_BˆÚXY\‚ˆ
+NÂŸB

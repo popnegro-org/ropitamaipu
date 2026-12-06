@@ -1,80 +1,29 @@
-import { importedGarments } from './garments.imported';
+²×hº×.¶Ø^•«-ãM4¡ş:ãÆòµëP\œÏÎˆ[X™\Âˆ[XYÙU\›ˆİš[™ÎÂˆ]˜Z[Xš[]NˆØ\›Y[]˜Z[Xš[]NÂŸB‚™^ÜÛÛœİØ]YÛÜšY\ÎˆØ\›Y[Ø]YÛÜV×HHÂˆ	Õ™\İYÜÉË	Ğ›\Ø\ÈHØ[Z\Ø\ÉË	ĞXœšYÛÜÉË	Ô[[Û™\ÉË	Ñ˜[\ÉË	ÕZšYÜÉË—NÂ‚‹ËÈ\È›İÙÜ˜Y°ëX\ÈH™\Ü[ÈÙH\Ø[ˆ0î›šXØ[Y[HÚH›È^H[˜H[\ÜXÚpìÛˆHØ]0è[ÙÛË‚˜ÛÛœİİÑš[\ÈHÂˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÍ\ÛŒÍ\ÛŒÍ\ÛŒšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÎNNNNNNKšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWØ™Ù™N™Ù™N™Ù‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙ™]™™]™™‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙYY›^Y™YY›^Y™YY›KšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÙšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÚ[MYİ[MYİ[MYËšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛZŒ]ÛZŒ]ÛZŒ]šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛZŞ]ÛZŞ]ÛZŞ‹šœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWÛŒÚY]M›ŒÚY]M›ŒÚYKšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWŞŒİŒİŒİšœYÉËˆ	ÑÙ[Z[šWÑÙ[™\˜]YÒ[XYÙWŞ]šZ]šZ]šKšœYÉËˆ	Ø›\ØKX[X\š[K\X›XËšœYÉËˆ	Ø›\ØKX›Ü™0ìËYš[KšœYÉËˆ	ÛZ[šY˜[KYÜš\ËšœYÉËˆ	Û]\Øİ[ÜØKX›[˜ØK\Ø\šØ[KšœYÉË—NÂ‚˜ÛÛœİ™[[Z[˜\QØ\›Y[ÎˆØ\›Y[×HHİÑš[\Ë›X\
 
-export type GarmentCategory = 'Vestidos' | 'Blusas y camisas' | 'Abrigos' | 'Pantalones' | 'Faldas' | 'Tejidos';
-export type GarmentSize = 'S' | 'M' | 'L' | 'XL';
-export type GarmentAvailability = 'available' | 'reserved' | 'sold' | 'pending';
+š[K[™^
+HOˆ
+ÂˆYˆËIÔİš[™Ê[™^
+ÈJKœYİ\
+Ë	Ì	Ê_Xˆ˜[YNˆ™[™H	Ôİš[™Ê[™^
+ÈJKœYİ\
+‹	Ì	Ê_Xˆ[XYÙU\›ˆÜ™[™\ËÉÙ[˜ÛÙUT’PÛÛ\Û™[
+š[J_Xˆ]˜Z[Xš[]Nˆ	Ü[™[™ÉËˆ›İ\Îˆ	Ò[™›Ü›XXÚpìÛˆ[™Y[HHÛÛ\]\ˆH˜[Y\‹‰ËŸJJNÂ‚‹ËÈ[Ø]0è[ÙÛÈ[\ÜYÈ™Y[\^˜H\ÈšXÚ\È™[[Z[˜\™\ÈİX[™ÈÛÛY[™H™YÚ\İ›ÜË‚™[˜İ[ÛˆÜ[Z^™Y[XYÙU\›
+[XYÙU\›ˆİš[™ÊNˆİš[™ÈÂˆYˆ
+Z[XYÙU\›Z[XYÙU\›œİ\ÕÚ]
+	ËÜ™[™\ËÉÊJH™]\›ˆ[XYÙU\›Âˆ™]\›ˆ[XYÙU\›œ™\XÙJ×—Ü™[™\×ÊŠÊWŠÎšœOÙß™ÊIÚK	ËÛÜ[Z^™YÉKÙXœ	ÊNÂŸB‚™^ÜÛÛœİØ\›Y[ÎˆØ\›Y[×HH
+[\ÜYØ\›Y[Ë›[™İˆÈ[\ÜYØ\›Y[Èˆ™[[Z[˜\QØ\›Y[ÊBˆ›X\
 
-export interface Garment {
-  id: string;
-  name: string;
-  category?: GarmentCategory;
-  size?: GarmentSize;
-  condition?: 'Impecable' | 'Muy bueno' | 'Bueno';
-  notes?: string;
-  priceArs?: number;
-  imageUrl: string;
-  availability: GarmentAvailability;
-}
-
-export const categories: GarmentCategory[] = [
-  'Vestidos', 'Blusas y camisas', 'Abrigos', 'Pantalones', 'Faldas', 'Tejidos',
-];
-
-// Las fotografÃ­as de respaldo se usan Ãºnicamente si no hay una importaciÃ³n de catÃ¡logo.
-const photoFiles = [
-  'Gemini_Generated_Image_5sn0d35sn0d35sn0.jpeg',
-  'Gemini_Generated_Image_8lx5998lx5998lx5.jpeg',
-  'Gemini_Generated_Image_bgdje8bgdje8bgdj.jpeg',
-  'Gemini_Generated_Image_dbzf9vdbzf9vdbzf.jpeg',
-  'Gemini_Generated_Image_eefmyfeefmyfeefm.jpeg',
-  'Gemini_Generated_Image_fzttntfzttntfztt.jpeg',
-  'Gemini_Generated_Image_im5gv4im5gv4im5g.jpeg',
-  'Gemini_Generated_Image_mj1tlgmj1tlgmj1t.jpeg',
-  'Gemini_Generated_Image_mj7zywmj7zywmj7z.jpeg',
-  'Gemini_Generated_Image_n3ieu6n3ieu6n3ie.jpeg',
-  'Gemini_Generated_Image_xb3tjvxb3tjvxb3t.jpeg',
-  'Gemini_Generated_Image_xmvihjxmvihjxmvi.jpeg',
-  'blusa-amarilla-public.jpeg',
-  'blusa-bordÃ³-fim.jpeg',
-  'minifalda-gris.jpeg',
-  'musculosa-blanca-sarkany.jpeg',
-];
-
-const preliminaryGarments: Garment[] = photoFiles.map((file, index) => ({
-  id: `RC-${String(index + 1).padStart(3, '0')}`,
-  name: `Prenda ${String(index + 1).padStart(2, '0')}`,
-  imageUrl: `/prendas/${encodeURIComponent(file)}`,
-  availability: 'pending',
-  notes: 'InformaciÃ³n pendiente de completar y validar.',
-}));
-
-// El catÃ¡logo importado reemplaza las fichas preliminares cuando contiene registros.
-export const garments: Garment[] = importedGarments.length > 0 ? importedGarments : preliminaryGarments;
-
-export function garmentWhatsappMessage(garment: Garment): string {
-  return [
-    'Â¡Hola, Ropa MaipÃº!',
-    `Vi la ${garment.name} (cÃ³digo ${garment.id}${garment.size ? `, talle ${garment.size}` : ''}).`,
-    'Â¿PodrÃ­an compartirme la informaciÃ³n y confirmar su disponibilidad?',
-  ].join(' ');
-}
-
-export interface GarmentFilters {
-  category?: GarmentCategory | 'Todas';
-  size?: GarmentSize | 'Todos';
-  onlyAvailable?: boolean;
-  query?: string;
-}
-
-export function filterGarments(items: Garment[], filters: GarmentFilters): Garment[] {
-  const term = filters.query?.trim().toLocaleLowerCase('es-AR') ?? '';
-
-  return items.filter((garment) => {
-    if (filters.category && filters.category !== 'Todas' && garment.category !== filters.category) return false;
-    if (filters.size && filters.size !== 'Todos' && garment.size !== filters.size) return false;
-    if (filters.onlyAvailable && garment.availability !== 'available') return false;
-    if (term && ![garment.name, garment.notes ?? '', garment.category ?? '', garment.id]
-      .join(' ').toLocaleLowerCase('es-AR').includes(term)) return false;
-    return true;
-  });
-}
+Ø\›Y[
+HOˆ
+È‹‹™Ø\›Y[[XYÙU\›ˆÜ[Z^™Y[XYÙU\›
+Ø\›Y[š[XYÙU\›
+HJJNÂ‚™^Ü[˜İ[ÛˆØ\›Y[Ú]Ø\Y\ÜØYÙJØ\›Y[ˆØ\›Y[
+Nˆİš[™ÈÂˆ™]\›ˆÂˆ	ğ¨RÛK›ÜHXZ\0îˆIËˆšHH	ÙØ\›Y[›˜[Y_H
+ğìÙYÛÈ	ÙØ\›Y[šYIÙØ\›Y[œÚ^™HÈ[H	ÙØ\›Y[œÚ^™_Xˆ	ÉßJK˜ˆ	ğ¯ÔÙ°ëX[ˆÛÛ\\\›YHH[™›Ü›XXÚpìÛˆHÛÛ™š\›X\ˆİH\ÜÛšXš[YYÉËˆKš›Ú[Š	È	ÊNÂŸB‚™^Ü[\™˜XÙHØ\›Y[š[\œÈÂˆØ]YÛÜOÎˆØ\›Y[Ø]YÛÜH	ÕÙ\ÉÎÂˆÚ^™OÎˆØ\›Y[Ú^™H	ÕÙÜÉÎÂˆÛ›P]˜Z[X›OÎˆ›ÛÛX[Âˆ]Y\OÎˆİš[™ÎÂŸB‚™^Ü[˜İ[Ûˆš[\‘Ø\›Y[Ê][\ÎˆØ\›Y[×Kš[\œÎˆØ\›Y[š[\œÊNˆØ\›Y[×HÂˆÛÛœİ\›HHš[\œËœ]Y\OËš[J
+KÓØØ[SİÙ\Ø\ÙJ	Ù\ËPT‰ÊHÏÈ	ÉÎÂ‚ˆ™]\›ˆ][\Ë™š[\Š
+Ø\›Y[
+HOˆÂˆYˆ
+š[\œË˜Ø]YÛÜH	‰ˆš[\œË˜Ø]YÛÜHOOH	ÕÙ\ÉÈ	‰ˆØ\›Y[˜Ø]YÛÜHOOHš[\œË˜Ø]YÛÜJH™]\›ˆ˜[ÙNÂˆYˆ
+š[\œËœÚ^™H	‰ˆš[\œËœÚ^™HOOH	ÕÙÜÉÈ	‰ˆØ\›Y[œÚ^™HOOHš[\œËœÚ^™JH™]\›ˆ˜[ÙNÂˆYˆ
+š[\œË›Û›P]˜Z[X›H	‰ˆØ\›Y[˜]˜Z[Xš[]HOOH	Ø]˜Z[X›IÊH™]\›ˆ˜[ÙNÂˆYˆ
+\›H	‰ˆVÙØ\›Y[›˜[YKØ\›Y[››İ\ÈÏÈ	ÉËØ\›Y[˜Ø]YÛÜHÏÈ	ÉËØ\›Y[šYBˆš›Ú[Š	È	ÊKÓØØ[SİÙ\Ø\ÙJ	Ù\ËPT‰ÊKš[˜ÛY\Ê\›JJH™]\›ˆ˜[ÙNÂˆ™]\›ˆYNÂˆJNÂŸB
