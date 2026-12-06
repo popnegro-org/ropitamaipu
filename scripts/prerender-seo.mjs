@@ -1,5 +1,8 @@
-[stdout cut: the last 4000 of 4342 bytes]
-esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import { readFile, writeFile } from 'node:fs/promises';
+import { importedGarments } from '../src/data/garments.imported.ts';
+const garments = importedGarments.map((garment) => ({ ...garment, imageUrl: garment.imageUrl?.replace(/^\/prendas\/(.+)\.(?:jpe?g|png)$/i, '/optimized/$1.webp') }));
+const origin='https://ropamaipu.vercel.app';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(n);
 const labels={available:'Disponible',reserved:'Reservada',sold:'Vendida',pending:'Información pendiente'};
 const cards=garments.map((g,i)=>{const desc=[g.notes,g.category,g.size?`Talle ${g.size}`:''].filter(Boolean).join(' · ');const img=g.imageUrl?`<img src="${esc(g.imageUrl)}" alt="${esc(g.name)}" width="480" height="640" loading="${i<4?'eager':'lazy'}" decoding="async">`:'';return `<li><article><h3>${esc(g.name)}</h3>${img}<p>${esc(desc)}</p><p>${g.priceArs!==undefined?esc(money(g.priceArs)):'Consultar precio'}</p><p>${esc(labels[g.availability]||'Consultar disponibilidad')}</p></article></li>`}).join('');
