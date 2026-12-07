@@ -1,5 +1,32 @@
 import { whatsappLink, whatsappGeneralMessage } from '@/data/site';
-import { MessageCircle, MapPin, Truck } from 'lucide-react';
+import { BadgeCheck, MapPin, MessageCircle, Truck } from 'lucide-react';
+
+const benefits = [
+  {
+    number: '01',
+    title: 'Consultas por WhatsApp',
+    description: 'Escribinos y consultá por las prendas que te interesan.',
+    Icon: MessageCircle,
+  },
+  {
+    number: '02',
+    title: 'Entrega personal a domicilio',
+    description: 'Coordinamos la entrega para que recibas tu compra.',
+    Icon: Truck,
+  },
+  {
+    number: '03',
+    title: 'Retiro coordinado en Maipú',
+    description: 'Coordiná previamente el retiro de tu compra.',
+    Icon: MapPin,
+  },
+  {
+    number: '04',
+    title: 'Prendas de primeras marcas',
+    description: 'Una selección de ropa de segunda mano para descubrir.',
+    Icon: BadgeCheck,
+  },
+];
 
 export default function Hero() {
   return (
@@ -53,20 +80,41 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="border-y border-forest-900/10 bg-cream-200/70">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 py-4 text-sm text-forest-800/80 sm:px-10">
-          <span className="inline-flex items-center gap-2">
-            <MessageCircle size={15} aria-hidden className="text-olive-600" />
-            Consultas por WhatsApp
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Truck size={15} aria-hidden className="text-olive-600" />
-            Entrega personal a domicilio
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <MapPin size={15} aria-hidden className="text-olive-600" />
-            Retiro coordinado en Maipú
-          </span>
+      <div className="border-y border-forest-900/10 bg-cream-200/80">
+        <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-14 lg:py-16">
+          <div className="mb-8 flex flex-col gap-3 border-b border-forest-900/15 pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-olive-700">
+                Ropa Maipú · by Ivana Racca
+              </p>
+              <h2 className="mt-2 font-display text-3xl leading-tight text-forest-900 sm:text-4xl">
+                Elegí cómo disfrutar <span className="italic text-olive-600">tu próxima prenda.</span>
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-forest-800/70 sm:text-right">
+              Una experiencia de compra simple, con atención cercana.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ number, title, description, Icon }) => (
+              <article
+                key={number}
+                className="group border-t border-forest-900/20 py-6 first:border-t-0 sm:first:border-t lg:border-t"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-3xl italic text-olive-600/80">{number}</span>
+                  <Icon size={22} strokeWidth={1.5} aria-hidden className="text-olive-700 transition-transform duration-300 group-hover:-translate-y-1" />
+                </div>
+                <h3 className="mt-5 max-w-[15rem] font-display text-xl leading-snug text-forest-900">
+                  {title}
+                </h3>
+                <p className="mt-2 max-w-[17rem] text-sm leading-relaxed text-forest-800/70">
+                  {description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
