@@ -39,7 +39,7 @@ export default function Hero() {
           </p>
 
           <h1 className="mt-6 max-w-[650px] font-display text-[2.65rem] leading-[1.08] text-forest-900 sm:text-6xl">
-            Ropa usada en Maipú,
+            Ropa usada en Maipú, Mendoza,
             <br />
             <span className="italic text-olive-600">nuevas oportunidades.</span>
           </h1>
