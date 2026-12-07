@@ -29,6 +29,6 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { name: 'Consultas por WhatsApp' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Entrega personal a domicilio' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Retiro coordinado en Maipú' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Prendas de primeras marcas' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Prendas seleccionadas' })).toBeInTheDocument();
   });
 });
