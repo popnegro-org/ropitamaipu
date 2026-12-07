@@ -16,7 +16,7 @@ describe('Catalog', () => {
     expect(productImages.every((image) => image.getAttribute('loading') === 'lazy')).toBe(true);
     expect(productImages.every((image) => image.getAttribute('decoding') === 'async')).toBe(true);
     expect(productImages.every((image) => image.getAttribute('width') === '480' && image.getAttribute('height') === '640')).toBe(true);
-    expect(screen.getAllByRole('link', { name: 'Consultar por esta prenda' })).toHaveLength(13);
+    expect(screen.getAllByRole('link', { name: 'CONSULTAR' })).toHaveLength(13);
     expect(screen.getByRole('heading', { name: 'Vestido negro con volados' })).toBeInTheDocument();
     expect(screen.getByText('Sweater tejido nórdico')).toBeInTheDocument();
     expect(screen.getAllByText(/25\.000/)).toHaveLength(2);
@@ -67,6 +67,6 @@ describe('Catalog', () => {
     expect(within(sizeGroup).queryByRole('button', { name: 'S' })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByLabelText('Mostrar solo disponibles'));
-    expect(screen.getAllByRole('link', { name: 'Consultar por esta prenda' })).toHaveLength(13);
+    expect(screen.getAllByRole('link', { name: 'CONSULTAR' })).toHaveLength(13);
   });
 });
