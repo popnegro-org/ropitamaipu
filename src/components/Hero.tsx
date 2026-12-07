@@ -22,7 +22,7 @@ const benefits = [
   },
   {
     number: '04',
-    title: 'Prendas de primeras marcas',
+    title: 'Prendas seleccionadas',
     description: 'Una selección de ropa de segunda mano para descubrir.',
     Icon: BadgeCheck,
   },
