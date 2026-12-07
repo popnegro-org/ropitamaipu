@@ -5,7 +5,7 @@ test('server-rendered content is available before JavaScript runs', async ({ bro
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, nuevas oportunidades/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, Mendoza, nuevas oportunidades/ })).toBeVisible();
   await expect(page.locator('#catalogo article')).toHaveCount(13);
   await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
   await context.close();
@@ -18,8 +18,8 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('response', (response) => { if (response.status() >= 400) consoleErrors.push(`${response.status()} ${response.url()}`); });
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, nuevas oportunidades/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Nuestro catálogo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, Mendoza, nuevas oportunidades/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Catálogo de ropa usada en Maipú' })).toBeVisible();
   await expect(page.locator('#catalogo article')).toHaveCount(13);
 
   const productImages = page.locator('#catalogo article img');
