@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer id="contacto" className="bg-forest-950 text-cream-200">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
-        <div className="grid gap-12 md:grid-cols-3">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-2xl text-cream-100">{site.name}</p>
             <p className="mt-1 text-xs tracking-wide text-cream-300/70">{site.byline}</p>
@@ -65,6 +65,22 @@ export default function Footer() {
               Mirá las prendas publicadas en el catálogo. Para consultar disponibilidad,
               medidas o coordinar la entrega a domicilio o el retiro en Maipú,
               escribinos por WhatsApp.
+            </p>
+          </div>
+
+          <div className="flex items-start lg:justify-end">
+            <p className="flex items-center gap-1 font-serif text-sm italic lowercase tracking-normal text-cream-200/75">
+              <span>creada con</span>
+              <span className="not-italic text-red-400" aria-label="amor">❤️</span>
+              <span>por</span>
+              <a
+                href="https://wa.me/5492616706710"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium not-italic text-cream-100 underline underline-offset-2 transition-colors hover:text-white"
+              >
+                smartweb
+              </a>
             </p>
           </div>
         </div>
