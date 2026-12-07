@@ -50,9 +50,6 @@ export default function Hero() {
               className="aspect-[4/5] w-full object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
             />
           </div>
-          <p className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-cream-50/95 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-forest-800 shadow-sm sm:bottom-5 sm:left-5 sm:text-xs">
-            Prendas seleccionadas · Segunda mano
-          </p>
         </div>
       </div>
 
