@@ -29,4 +29,29 @@ assert.equal((html.match(/type="application\/ld\+json"/g) || []).length, 2, 'Org
 assert.match(html, /Antes de elegir tu próxima prenda/);
 assert.doesNotMatch(html, /id="seo-content"/, 'No debe existir contenido SEO duplicado fuera de React');
 for (const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(match[1]);
-console.log('SEO/SSR QA: canonical, meta description, títulos sociales, HTML React inicial, 13 prendas, 13 WebP, 2 JSON-LD y FAQ: PASS');
+
+// Sitemap and robots.txt are copied from public/ into the production build.
+const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8');
+const canonicalUrl = 'https://ropamaipu.vercel.app/';
+assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/, 'Sitemap debe ser XML con el namespace oficial y raíz urlset');
+assert.doesNotMatch(sitemap, /<!(?:DOCTYPE|ENTITY)/i, 'Sitemap no debe declarar DTD ni entidades externas');
+const sitemapEntries = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)];
+assert.ok(sitemapEntries.length > 0, 'Sitemap debe incluir al menos una URL');
+assert.equal((sitemap.match(/<url>/g) || []).length, sitemapEntries.length, 'Todas las entradas url deben tener estructura reconocible');
+const sitemapUrls = sitemapEntries.map(([, loc]) => loc.trim());
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap no debe repetir URLs');
+for (const url of sitemapUrls) {
+  assert.match(url, /^https:\/\//, `URL absoluta HTTPS requerida: ${url}`);
+  assert.ok(!/[?#]/.test(url), `URL no debe incluir query ni fragmento: ${url}`);
+  assert.ok(url.startsWith(canonicalUrl), `URL debe pertenecer al dominio canónico: ${url}`);
+}
+assert.deepEqual(sitemapUrls, [canonicalUrl], 'El sitio de una sola página debe listar únicamente su URL canónica');
+assert.match(sitemap, /<changefreq>weekly<\/changefreq>/, 'Frecuencia declarada weekly');
+
+assert.match(robots, /^User-agent: \*\s*$/m, 'robots.txt debe declarar reglas para todos los agentes');
+assert.match(robots, /^Allow: \/\s*$/m, 'La página pública debe permitir rastreo');
+const robotsSitemaps = [...robots.matchAll(/^Sitemap:\s*(\S+)\s*$/gm)].map(([, url]) => url);
+assert.deepEqual(robotsSitemaps, ['https://ropamaipu.vercel.app/sitemap.xml'], 'robots.txt debe declarar una única URL de sitemap de producción');
+assert.ok(!/\bDisallow:\s*\//i.test(robots), 'robots.txt no debe bloquear todo el sitio');
+console.log('SEO/SSR QA: canonical, meta description, títulos sociales, HTML React inicial, 13 prendas, 13 WebP, 2 JSON-LD, sitemap y robots.txt: PASS');
