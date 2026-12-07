@@ -51,7 +51,7 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
 
   const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');
   await expect(productWhatsappLinks).toHaveCount(13);
-  await expect(page.getByRole('link', { name: 'Consultar por WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\/5492616706710/);
+  await expect(page.locator('a[aria-label="Consultar por WhatsApp"]')).toHaveAttribute('href', /^https:\/\/wa\.me\/5492616706710/);
   await expect(page.locator('a[href^="https://wa.me/5492616706710"]')).toHaveCount(18);
   await expect(page.locator('a[href="https://www.instagram.com/ropa.usada.maipu/"]').first()).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
