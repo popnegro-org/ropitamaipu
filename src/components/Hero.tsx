@@ -75,7 +75,8 @@ export default function Hero() {
               height="1376"
               decoding="async"
               loading="eager"
-              fetchPriority="high"
+              // @ts-expect-error React 18 DOM typings do not include the standardized fetchpriority attribute yet.
+              fetchpriority="high"
               className="aspect-[4/5] w-full object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
             />
           </div>
