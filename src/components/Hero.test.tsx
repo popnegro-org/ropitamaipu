@@ -17,7 +17,9 @@ describe('Hero', () => {
     render(<Hero />);
 
     const image = screen.getAllByRole('img', { name: /blusa bordó de encaje/i })[0];
-    expect(image).toHaveAttribute('src', '/prendas/blusa-bordó-fim.jpeg');
+    expect(image).toHaveAttribute('src', '/optimized/blusa-bordó-fim.webp');
+    expect(image).toHaveAttribute('loading', 'eager');
+    expect(image).toHaveAttribute('fetchpriority', 'high');
     expect(screen.queryByText('Prendas seleccionadas · Segunda mano')).not.toBeInTheDocument();
   });
 
