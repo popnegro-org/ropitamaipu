@@ -69,11 +69,13 @@ export default function Hero() {
           <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-b-2xl sm:-right-5 sm:-top-5" />
           <div className="relative overflow-hidden rounded-b-2xl border border-forest-900/10 shadow-[0_30px_60px_-30px_rgba(31,48,40,0.35)]">
             <img
-              src="/prendas/blusa-bordó-fim.jpeg"
+              src="/optimized/blusa-bordó-fim.webp"
               alt="Blusa bordó de encaje, una de las prendas seleccionadas de Ropa Maipú"
               width="768"
               height="1376"
               decoding="async"
+              loading="eager"
+              fetchPriority="high"
               className="aspect-[4/5] w-full object-cover object-center sm:aspect-[5/4] lg:aspect-[4/5]"
             />
           </div>
