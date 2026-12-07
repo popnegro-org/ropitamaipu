@@ -9,7 +9,7 @@ assert.match(html, /googletagmanager\.com\/gtag\/js\?id=G-8S3NN63DVG/);
 assert.match(html, /gtag\('config', 'G-8S3NN63DVG'\)/);
 assert.equal((html.match(/G-8S3NN63DVG/g) || []).length, 2, 'GA4 instalado una vez en loader y config');
 assert.match(html, /<link rel="canonical" href="https:\/\/ropamaipu\.vercel\.app\//);
-assert.match(html, /<meta name="description" content="Ropa de segunda mano seleccionada en Maipú, Mendoza\. Explorá el catálogo y consultá disponibilidad por WhatsApp\."/);
+assert.match(html, /<meta name="description" content="Comprá ropa usada en Maipú, Mendoza\. Encontrá prendas seleccionadas y consultá talles y disponibilidad por WhatsApp\."/);
 const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
 assert.ok(description && description.length <= 160, 'Meta description debe tener 160 caracteres o menos');
 const ogTitle = html.match(/<meta property="og:title" content="([^"]+)"/)?.[1];
