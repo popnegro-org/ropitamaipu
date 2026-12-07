@@ -2,7 +2,7 @@ import { access, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 assert.match(html, /<meta name="google-site-verification" content="Qtgoe6BJn0QoT-4Uz74Bz3eCTM1VTPg9g-XrNf0iSgY"/);
-assert.match(html, /googletagmanager\\.com\\/gtm\\.js\\?id=/);
+assert.match(html, /googletagmanager\.com\/gtm\.js\?id=/);
 assert.match(html, /googletagmanager\.com\/ns\.html\?id=GTM-M8B2C32L/);
 assert.equal((html.match(/GTM-M8B2C32L/g) || []).length, 2, 'GTM instalado una vez en script y fallback noscript');
 assert.match(html, /<link rel="canonical" href="https:\/\/ropamaipu\.vercel\.app\//);
