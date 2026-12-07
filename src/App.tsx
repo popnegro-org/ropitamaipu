@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Hero from '@/components/Hero';
 import Catalog from '@/components/Catalog';
 import HowToBuy from '@/components/HowToBuy';
@@ -20,6 +21,7 @@ function App() {
         <InstagramSection />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
