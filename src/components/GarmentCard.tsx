@@ -43,7 +43,7 @@ export default function GarmentCard({ garment }: { garment: Garment }) {
             {isAvailable ? (
               <a href={whatsappLink(garmentWhatsappMessage(garment))} target="_blank" rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-forest-800 px-4 py-2.5 text-sm font-medium text-cream-100 transition-colors hover:bg-olive-600">
-                <MessageCircle size={15} aria-hidden />Consultar por esta prenda
+                <MessageCircle size={15} aria-hidden />CONSULTAR
               </a>
             ) : isPending ? (
               <span className="flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-forest-900/15 px-4 py-2.5 text-sm text-forest-800/60">
