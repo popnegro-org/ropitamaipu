@@ -18,4 +18,13 @@ describe('Hero', () => {
     expect(image).toHaveAttribute('src', '/prendas/blusa-bordó-fim.jpeg');
     expect(screen.queryByText('Prendas seleccionadas · Segunda mano')).not.toBeInTheDocument();
   });
+
+  it('highlights all four shopping and delivery benefits', () => {
+    render(<Hero />);
+
+    expect(screen.getByRole('heading', { name: 'Consultas por WhatsApp' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Entrega personal a domicilio' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Retiro coordinado en Maipú' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Prendas de primeras marcas' })).toBeInTheDocument();
+  });
 });
