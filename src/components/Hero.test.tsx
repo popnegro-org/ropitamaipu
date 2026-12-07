@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import Hero from '@/components/Hero';
+
+afterEach(() => cleanup());
 
 describe('Hero', () => {
   it('shows the local headline, supporting copy and catalog action', () => {
