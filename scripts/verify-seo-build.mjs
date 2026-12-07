@@ -20,7 +20,7 @@ assert.match(html, /<div id="root"><div class="min-h-screen">/);
 assert.match(html, /<h1[^>]*>Ropa usada en Maipú,/);
 assert.match(html, /nuevas oportunidades\./);
 assert.equal((html.match(/class="group"/g) || []).length, 13, '13 fichas React renderizadas en servidor');
-assert.equal((html.match(/decoding="async"/g) || []).length, 13, '13 imágenes con decodificación asíncrona');
+assert.equal((html.match(/loading="lazy"/g) || []).length, 13, '13 imágenes del catálogo con carga diferida');
 assert.equal((html.match(/width="480" height="640"/g) || []).length, 13, '13 imágenes con dimensiones explícitas');
 const images = [...html.matchAll(/src="(\/optimized\/[^\"]+\.webp)"/g)].map((match) => match[1]);
 assert.equal(images.length, 13, '13 imágenes WebP del catálogo SSR');

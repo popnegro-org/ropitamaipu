@@ -31,10 +31,22 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   }
 
+  const heroImage = page.getByRole('img', { name: /blusa bordó de encaje/i }).first();
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await expect(page.getByText('Ropa Maipú', { exact: true }).first()).toBeVisible();
+    await expect(heroImage).toBeVisible();
+    await expect.poll(() => heroImage.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    if (width === 1440) {
+      const [headingBox, imageBox] = await Promise.all([
+        page.getByRole('heading', { level: 1 }).boundingBox(),
+        heroImage.boundingBox(),
+      ]);
+      expect(headingBox).not.toBeNull();
+      expect(imageBox).not.toBeNull();
+      expect(imageBox!.x).toBeGreaterThan(headingBox!.x + headingBox!.width);
+    }
   }
 
   const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');  await expect(productWhatsappLinks).toHaveCount(13);
