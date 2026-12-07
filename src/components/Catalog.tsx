@@ -44,7 +44,8 @@ export default function Catalog() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-olive-700">Catálogo</p>
-            <h2 className="mt-3 font-display text-4xl leading-tight text-forest-900 sm:text-5xl">Nuestro catálogo</h2>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-forest-900 sm:text-5xl">Catálogo de ropa usada en Maipú</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-forest-800/75">Explorá prendas de segunda mano en Maipú, Mendoza. Consultá talles, detalles y disponibilidad por WhatsApp.</p>
             <p className="mt-3 text-forest-800" aria-live="polite">
               {garments.length} {garments.length === 1 ? 'prenda en catálogo' : 'prendas en catálogo'} · {availableCount} disponibles.
             </p>
