@@ -1,9 +1,10 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 describe('FloatingWhatsApp', () => {
   afterEach(() => {
+    cleanup();
     vi.restoreAllMocks();
     window.scrollTo(0, 0);
   });
