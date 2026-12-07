@@ -23,7 +23,8 @@ assert.equal((html.match(/class="group"/g) || []).length, 13, '13 fichas React r
 assert.equal((html.match(/loading="lazy"/g) || []).length, 13, '13 imágenes del catálogo con carga diferida');
 assert.equal((html.match(/width="480" height="640"/g) || []).length, 13, '13 imágenes con dimensiones explícitas');
 const images = [...html.matchAll(/src="(\/optimized\/[^\"]+\.webp)"/g)].map((match) => match[1]);
-assert.equal(images.length, 13, '13 imágenes WebP del catálogo SSR');
+assert.equal(images.length, 14, '13 imágenes WebP del catálogo SSR más la imagen principal del hero');
+assert.ok(images.includes('/optimized/blusa-bordó-fim.webp'), 'La imagen principal del hero debe usar WebP optimizado');
 for (const image of images) await access(new URL(`../dist${image}`, import.meta.url));
 assert.equal((html.match(/type="application\/ld\+json"/g) || []).length, 2, 'Organization e ItemList JSON-LD');
 assert.match(html, /Antes de elegir tu próxima prenda/);
