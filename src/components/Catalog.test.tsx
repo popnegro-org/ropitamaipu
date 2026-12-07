@@ -8,7 +8,7 @@ describe('Catalog', () => {
   it('renders the 13 approved products with their commercial information', () => {
     render(<Catalog />);
 
-    expect(screen.getByRole('heading', { name: 'Nuestro catálogo' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Catálogo de ropa usada en Maipú' })).toBeInTheDocument();
     expect(screen.getByText('13 prendas en catálogo · 13 disponibles.')).toBeInTheDocument();
     expect(screen.queryByText(/Estamos verificando la información de las prendas/)).not.toBeInTheDocument();
     const productImages = screen.getAllByRole('img');
