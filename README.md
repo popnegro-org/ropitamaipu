@@ -102,7 +102,7 @@ Los atributos comerciales opcionales deben agregarse solo cuando estén confirma
 - **Vercel:** hosting y despliegue del frontend.
 - **GitHub Actions:** tests, lint, typecheck y build.
 - **Backend / base de datos / pagos:** no incluidos en este PMV.
-- **Analítica:** no configurada en el código actual.
+- **Analítica:** Google Tag Manager (`GTM-M8B2C32L`) y Google Analytics 4 (`G-8S3NN63DVG`) están cargados desde `index.html`. El código actual no define eventos de conversión propios. Antes de instrumentar eventos adicionales, revisar la configuración del contenedor GTM para evitar duplicar mediciones de GA4.
 
 ## Configuración comercial
 
