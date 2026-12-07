@@ -39,8 +39,8 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
-          <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-t-[48%] rounded-b-[2rem] bg-olive-200/70 sm:-right-5 sm:-top-5" />
-          <div className="relative overflow-hidden rounded-t-[48%] rounded-b-[2rem] border border-forest-900/10 bg-cream-100 shadow-[0_30px_60px_-30px_rgba(31,48,40,0.35)]">
+          <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-t-[48%] rounded-b-[2rem] sm:-right-5 sm:-top-5" />
+          <div className="relative overflow-hidden rounded-t-[48%] rounded-b-[2rem] border border-forest-900/10 shadow-[0_30px_60px_-30px_rgba(31,48,40,0.35)]">
             <img
               src="/prendas/blusa-bordó-fim.jpeg"
               alt="Blusa bordó de encaje, una de las prendas seleccionadas de Ropa Maipú"
