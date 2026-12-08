@@ -17,7 +17,9 @@ describe('Hero', () => {
     render(<Hero />);
 
     const image = screen.getAllByRole('img', { name: /blusa bordó de encaje/i })[0];
-    expect(image).toHaveAttribute('src', '/prendas/blusa-bordó-fim.jpeg');
+    expect(image).toHaveAttribute('src', '/optimized/blusa-bordó-fim.webp');
+    expect(image).toHaveAttribute('loading', 'eager');
+    expect(image).toHaveAttribute('fetchpriority', 'high');
     expect(screen.queryByText('Prendas seleccionadas · Segunda mano')).not.toBeInTheDocument();
   });
 
@@ -27,6 +29,6 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { name: 'Consultas por WhatsApp' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Entrega personal a domicilio' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Retiro coordinado en Maipú' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Prendas de primeras marcas' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Prendas seleccionadas' })).toBeInTheDocument();
   });
 });

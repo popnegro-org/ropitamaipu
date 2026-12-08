@@ -7,6 +7,7 @@ test('server-rendered content is available before JavaScript runs', async ({ bro
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, Mendoza, nuevas oportunidades/ })).toBeVisible();
   await expect(page.locator('#catalogo article')).toHaveCount(13);
+  await expect(page.getByText('13 prendas encontradas · 13 disponibles en total.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
   await context.close();
 });
@@ -21,6 +22,7 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
   await expect(page.getByRole('heading', { name: /Ropa usada en Maipú, Mendoza, nuevas oportunidades/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Catálogo de ropa usada en Maipú' })).toBeVisible();
   await expect(page.locator('#catalogo article')).toHaveCount(13);
+  await expect(page.getByText('13 prendas encontradas · 13 disponibles en total.')).toBeVisible();
 
   const productImages = page.locator('#catalogo article img');
   await expect(productImages).toHaveCount(13);
@@ -32,6 +34,8 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
   }
 
   const heroImage = page.getByRole('img', { name: /blusa bordó de encaje/i }).first();
+  await expect(heroImage).toHaveAttribute('src', '/optimized/blusa-bordó-fim.webp');
+  await expect(heroImage).toHaveAttribute('fetchpriority', 'high');
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

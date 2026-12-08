@@ -47,7 +47,7 @@ export default function Catalog() {
             <h2 className="mt-3 font-display text-4xl leading-tight text-forest-900 sm:text-5xl">Catálogo de ropa usada en Maipú</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-forest-800/75">Explorá prendas de segunda mano en Maipú, Mendoza. Consultá talles, detalles y disponibilidad por WhatsApp.</p>
             <p className="mt-3 text-forest-800" aria-live="polite">
-              {garments.length} {garments.length === 1 ? 'prenda en catálogo' : 'prendas en catálogo'} · {availableCount} disponibles.
+              {filtered.length} {filtered.length === 1 ? 'prenda encontrada' : 'prendas encontradas'} · {availableCount} disponibles en total.
             </p>
             {garments.length > 0 && availableCount === 0 && (
               <p className="mt-2 max-w-xl text-sm text-forest-800/70">

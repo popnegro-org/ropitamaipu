@@ -9,7 +9,7 @@ describe('Catalog', () => {
     render(<Catalog />);
 
     expect(screen.getByRole('heading', { name: 'Catálogo de ropa usada en Maipú' })).toBeInTheDocument();
-    expect(screen.getByText('13 prendas en catálogo · 13 disponibles.')).toBeInTheDocument();
+    expect(screen.getByText('13 prendas encontradas · 13 disponibles en total.')).toBeInTheDocument();
     expect(screen.queryByText(/Estamos verificando la información de las prendas/)).not.toBeInTheDocument();
     const productImages = screen.getAllByRole('img');
     expect(productImages).toHaveLength(13);
@@ -33,11 +33,13 @@ describe('Catalog', () => {
     fireEvent.click(within(categoryGroup).getByRole('button', { name: 'Vestidos' }));
 
     expect(screen.getAllByRole('img')).toHaveLength(2);
+    expect(screen.getByText('2 prendas encontradas · 13 disponibles en total.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Vestido negro con volados' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Pollera corta naranja' })).not.toBeInTheDocument();
 
     fireEvent.click(within(categoryGroup).getByRole('button', { name: 'Todas' }));
     expect(screen.getAllByRole('img')).toHaveLength(13);
+    expect(screen.getByText('13 prendas encontradas · 13 disponibles en total.')).toBeInTheDocument();
   });
 
   it('filters products by search text and allows clearing an empty result', () => {
@@ -47,6 +49,7 @@ describe('Catalog', () => {
       target: { value: 'nórdico' },
     });
     expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(screen.getByText('1 prenda encontrada · 13 disponibles en total.')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Sweater tejido nórdico' })).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar prendas' }), {
