@@ -8,8 +8,8 @@ describe('Hero', () => {
   it('shows the local headline, supporting copy and catalog action', () => {
     render(<Hero />);
 
-    expect(screen.getByRole('heading', { level: 1, name: /ropa usada en maipú,\s*mendoza,\s*nuevas oportunidades/i })).toBeInTheDocument();
-    expect(screen.getByText(/prendas de segunda mano seleccionadas en maipú, mendoza/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /ropa usada y moda circular en maipú,\s*mendoza/i })).toBeInTheDocument();
+    expect(screen.getByText(/más de 100 prendas de segunda mano seleccionadas/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver el catálogo' })).toHaveAttribute('href', '#catalogo');
   });
 

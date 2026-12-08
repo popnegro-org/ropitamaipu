@@ -39,14 +39,11 @@ export default function Hero() {
           </p>
 
           <h1 className="mt-6 max-w-[650px] font-display text-[2.65rem] leading-[1.08] text-forest-900 sm:text-6xl">
-            Ropa usada en Maipú, Mendoza,
-            <br />
-            <span className="italic text-olive-600">nuevas oportunidades.</span>
+            Ropa usada y moda circular en Maipú, Mendoza
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-forest-800/80 sm:text-lg">
-            Prendas de segunda mano seleccionadas en Maipú, Mendoza. Mirá el catálogo,
-            escribinos por WhatsApp y coordinamos cómo llegar a vos.
+            Más de 100 prendas de segunda mano seleccionadas. Mirá el catálogo, escribinos por WhatsApp y coordinamos cómo llegar a vos
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
