@@ -17,7 +17,7 @@ const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]+)"/)?
 assert.ok(ogTitle, 'og:title presente');
 assert.equal(twitterTitle, ogTitle, 'og:title y twitter:title deben coincidir');
 assert.match(html, /<div id="root"><div class="min-h-screen">/);
-assert.match(html, /<h1[^>]*>Ropa usada en Maipú,/);
+assert.match(html, /<h1[^>]*>Ropa usada y moda circular en Maipú, Mendoza<\/h1>/);
 assert.match(html, /nuevas oportunidades\./);
 assert.equal((html.match(/class="group"/g) || []).length, 13, '13 fichas React renderizadas en servidor');
 assert.equal((html.match(/loading="lazy"/g) || []).length, 13, '13 imágenes del catálogo con carga diferida');
