@@ -43,8 +43,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-forest-800/80 sm:text-lg">
-            Prendas de segunda mano seleccionadas en Maipú, Mendoza. Mirá el catálogo,
-            escribinos por WhatsApp y coordinamos cómo llegar a vos.
+            Más de 100 prendas de segunda mano seleccionadas. Mirá el catálogo, escribinos por WhatsApp y coordinamos cómo llegar a vos
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
