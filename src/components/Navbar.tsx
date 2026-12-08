@@ -39,8 +39,8 @@ export default function Navbar() {
             decoding="async"
           />
           <span className="flex min-w-0 max-w-[190px] flex-col leading-tight sm:max-w-none">
-            <span className="font-display text-sm text-forest-900 sm:text-lg">{site.name}</span>
-            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/80 sm:text-xs">{site.byline}</span>
+            <span className="font-display text-lg text-forest-900 sm:text-lg">{site.name}</span>
+            <span className="mt-0 text-[10px] tracking-wide text-forest-800/80 sm:text-md">{site.byline}</span>
           </span>
         </a>
 
