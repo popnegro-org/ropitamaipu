@@ -22,4 +22,10 @@
     );
     background-size: 6px 6px;
   }
+
+  /* Tamaño de texto de marca solicitado para el breakpoint sm. */
+  .text-md {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
 }

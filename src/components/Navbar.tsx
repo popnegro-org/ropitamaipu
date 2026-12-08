@@ -28,16 +28,19 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-forest-900/10 bg-cream-100/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={undefined}>
-          <span
-            aria-hidden
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-800 font-display text-xs font-semibold tracking-tight text-cream-100"
-          >
-            RM
-          </span>
+        <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={`Inicio — ${site.fullName}`}>
+          <img
+            src="/ropa-maipu-logo.webp"
+            alt=""
+            aria-hidden="true"
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-full object-cover"
+            decoding="async"
+          />
           <span className="flex min-w-0 max-w-[190px] flex-col leading-tight sm:max-w-none">
-            <span className="font-display text-sm text-forest-900 sm:text-lg">{site.name}</span>
-            <span className="mt-0.5 text-[10px] tracking-wide text-forest-800/80 sm:text-xs">{site.byline}</span>
+            <span className="font-display text-lg text-forest-900 sm:text-lg">{site.name}</span>
+            <span className="mt-0 text-[10px] tracking-wide text-forest-800/80 sm:text-md">{site.byline}</span>
           </span>
         </a>
 
