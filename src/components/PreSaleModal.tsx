@@ -59,7 +59,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-forest-950/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-end justify-center overflow-y-auto bg-forest-950/65 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:justify-start sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -70,7 +70,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
         aria-modal="true"
         aria-labelledby="preventa-title"
         aria-describedby="preventa-description"
-        className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-8"
+        className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:p-8"
       >
         <button
           ref={closeButtonRef}
