@@ -82,6 +82,31 @@ test('mobile navigation supports keyboard dismissal and in-page links', async ({
   await expect(page).toHaveURL(/#catalogo$/);
 });
 
+
+test('pre-sale modal is responsive, accessible, and routes inquiries to WhatsApp', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+
+  const trigger = page.getByRole('button', { name: 'Conocé la preventa' });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Se viene la preventa' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/más de 100 prendas de segunda mano/i)).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Consultar preventa por WhatsApp' }))
+    .toHaveAttribute('href', /^https:\/\/wa\.me\/5492616706710/);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  const results = await new AxeBuilder({ page })
+    .include('[role="dialog"]')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test('page has no automated WCAG 2.1 AA violations', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
