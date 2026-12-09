@@ -59,7 +59,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-forest-950/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-forest-950/65 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -70,7 +70,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
         aria-modal="true"
         aria-labelledby="preventa-title"
         aria-describedby="preventa-description"
-        className="relative w-full max-w-lg rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-9"
+        className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-9"
       >
         <button
           ref={closeButtonRef}
@@ -100,7 +100,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
           href={whatsappLink(preSaleMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#009966] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#00875b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#009966]"
+          className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#007a52] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#006b47] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007a52]"
         >
           <MessageCircle size={18} aria-hidden />
           Consultar preventa por WhatsApp
