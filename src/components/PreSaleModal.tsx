@@ -92,7 +92,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
           Estamos preparando una selección de más de 100 prendas de segunda mano.
           El catálogo se irá publicando a medida que cada prenda esté lista y verificada.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-forest-800/70">
+        <p className="mt-3 text-sm leading-relaxed text-forest-800">
           ¿Querés conocer las novedades o consultar cómo participar? Escribinos y te contamos.
         </p>
 
@@ -105,7 +105,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
           <MessageCircle size={18} aria-hidden />
           Consultar preventa por WhatsApp
         </a>
-        <p className="mt-4 text-center text-xs text-forest-800/60">
+        <p className="mt-4 text-center text-xs text-forest-800/80">
           Atención personalizada en Maipú, Mendoza.
         </p>
       </section>
