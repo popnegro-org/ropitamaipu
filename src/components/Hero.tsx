@@ -53,15 +53,15 @@ export default function Hero() {
               Más de 100 prendas de segunda mano seleccionadas. Estamos preparando la preventa: conocé las novedades y consultá cómo participar.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
-              <a href="#catalogo" className="rounded-full bg-forest-800 px-7 py-3.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600">
+            <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+              <a href="#catalogo" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-forest-800 px-6 py-3.5 text-center text-sm font-semibold text-cream-100 transition-colors hover:bg-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600 sm:w-auto sm:px-7">
                 Ver el catálogo
               </a>
               <a
                 href={whatsappLink(whatsappGeneralMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-forest-800/25 px-6 py-3.5 text-sm font-medium text-forest-800 transition-colors hover:border-forest-800/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600 sm:px-7"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-forest-800/25 px-5 py-3.5 text-center text-sm font-semibold text-forest-800 transition-colors hover:border-forest-800/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600 sm:w-auto sm:px-7"
               >
                 <MessageCircle size={17} aria-hidden />
                 Consultar por WhatsApp
@@ -89,7 +89,7 @@ export default function Hero() {
 
         <div className="border-y border-forest-900/10 bg-cream-200/80">
           <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-14 lg:py-16">
-            <div className="mb-8 flex flex-col gap-3 border-b border-forest-900/15 pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-8 flex flex-col gap-3 pb-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-olive-700">
                   Ropa Maipú · by Ivana Racca
