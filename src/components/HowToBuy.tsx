@@ -67,7 +67,7 @@ export default function HowToBuy() {
             href={`https://wa.me/${site.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-cream-100 px-7 py-3.5 text-sm font-medium text-forest-900 transition-colors hover:bg-cream-200"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-cream-100 px-6 py-3.5 text-center text-sm font-semibold text-forest-900 transition-colors hover:bg-cream-200 sm:w-auto sm:px-7"
           >
             <MessageCircle size={17} aria-hidden />
             Iniciar conversación
