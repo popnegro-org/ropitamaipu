@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import Hero from '@/components/Hero';
 
@@ -11,6 +12,24 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1, name: /ropa usada y moda circular en maipú,\s*mendoza/i })).toBeInTheDocument();
     expect(screen.getByText(/más de 100 prendas de segunda mano seleccionadas/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver el catálogo' })).toHaveAttribute('href', '#catalogo');
+  });
+
+  it('opens the pre-sale dialog and closes it with Escape', async () => {
+    const user = userEvent.setup();
+    render(<Hero />);
+
+    const trigger = screen.getByRole('button', { name: 'Conocé la preventa' });
+    await user.click(trigger);
+
+    expect(screen.getByRole('dialog', { name: 'Se viene la preventa' })).toBeInTheDocument();
+    expect(screen.getByText(/más de 100 prendas de segunda mano/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Consultar preventa por WhatsApp' })).toHaveAttribute(
+      'href', expect.stringContaining('wa.me/5492616706710'),
+    );
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it('renders the selected garment image as the hero visual', () => {
