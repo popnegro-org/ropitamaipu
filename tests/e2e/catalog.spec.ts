@@ -78,13 +78,15 @@ test('primary calls to action use the available mobile width', async ({ page }) 
   ];
 
   for (const button of checks) {
-    const [buttonBox, parentBox] = await Promise.all([
+    const [buttonBox, parentContentWidth] = await Promise.all([
       button.boundingBox(),
-      button.locator('..').boundingBox(),
+      button.locator('..').evaluate((element) => {
+        const style = getComputedStyle(element);
+        return element.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+      }),
     ]);
     expect(buttonBox).not.toBeNull();
-    expect(parentBox).not.toBeNull();
-    expect(buttonBox!.width).toBeCloseTo(parentBox!.width, 0);
+    expect(buttonBox!.width).toBeCloseTo(parentContentWidth, 0);
   }
 });
 
