@@ -73,7 +73,14 @@ export default function Footer() {
           <p className="text-xs text-cream-300/60">
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {site.name}. Maipú, Mendoza, Argentina.
           </p>
-          <p className="flex items-center gap-1 font-serif text-sm italic lowercase tracking-normal text-cream-200/75">
+          <div className="flex flex-col gap-3 sm:items-end">
+            <a
+              href="https://ivanaracca.vercel.app/"
+              className="text-xs text-cream-200/80 underline underline-offset-4 transition-colors hover:text-white"
+            >
+              Conocé el atelier de Ivana Racca
+            </a>
+            <p className="flex items-center gap-1 font-serif text-sm italic lowercase tracking-normal text-cream-200/75">
             <span>creada con</span>
             <span className="not-italic text-red-400" aria-label="amor">❤️</span>
             <span>por</span>
@@ -85,7 +92,8 @@ export default function Footer() {
             >
               smartweb
             </a>
-          </p>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
