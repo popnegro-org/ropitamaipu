@@ -1,5 +1,7 @@
+import { useCallback, useState } from 'react';
 import { whatsappLink, whatsappGeneralMessage } from '@/data/site';
 import { BadgeCheck, MapPin, MessageCircle, Truck } from 'lucide-react';
+import PreSaleModal from '@/components/PreSaleModal';
 
 const benefits = [
   {
@@ -29,7 +31,11 @@ const benefits = [
 ];
 
 export default function Hero() {
+  const [preSaleOpen, setPreSaleOpen] = useState(false);
+  const closePreSale = useCallback(() => setPreSaleOpen(false), []);
+
   return (
+    <>
     <section id="inicio" className="grain relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24 lg:pt-20">
         <div className="relative z-10">
@@ -43,13 +49,21 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-relaxed text-forest-800/80 sm:text-lg">
-            Más de 100 prendas de segunda mano seleccionadas. Mirá el catálogo, escribinos por WhatsApp y coordinamos cómo llegar a vos
+            Más de 100 prendas de segunda mano seleccionadas. Estamos preparando la preventa: conocé las novedades y consultá cómo participar.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
             <a href="#catalogo" className="rounded-full bg-forest-800 px-7 py-3.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600">
               Ver el catálogo
             </a>
+            <button
+              type="button"
+              onClick={() => setPreSaleOpen(true)}
+              aria-haspopup="dialog"
+              className="rounded-full border border-olive-600/40 bg-olive-50 px-6 py-3.5 text-sm font-medium text-olive-800 transition-colors hover:bg-olive-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive-600"
+            >
+              Conocé la preventa
+            </button>
             <a
               href={whatsappLink(whatsappGeneralMessage)}
               target="_blank"
@@ -118,5 +132,7 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    <PreSaleModal open={preSaleOpen} onClose={closePreSale} />
+    </>
   );
 }
