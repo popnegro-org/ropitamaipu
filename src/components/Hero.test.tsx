@@ -29,7 +29,7 @@ describe('Hero', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Más de 100 prendas, muy pronto' });
     expect(dialog).toHaveTextContent(/catálogo se publicará por etapas/i);
-    expect(screen.getByRole('link', { name: 'Consultar por WhatsApp' })).toHaveAttribute(
+    expect(dialog.getByRole('link', { name: 'Consultar por WhatsApp' })).toHaveAttribute(
       'href', expect.stringContaining('wa.me/5492616706710'),
     );
     expect(window.sessionStorage.getItem('ropamaipu-preventa-modal-seen')).toBe('true');
