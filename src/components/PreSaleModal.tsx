@@ -70,7 +70,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
         aria-modal="true"
         aria-labelledby="preventa-title"
         aria-describedby="preventa-description"
-        className="relative my-auto w-full max-w-md rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-8"
+        className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-8"
       >
         <button
           ref={closeButtonRef}
