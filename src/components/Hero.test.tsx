@@ -21,8 +21,9 @@ describe('Hero', () => {
     const trigger = screen.getByRole('button', { name: 'Conocé la preventa' });
     await user.click(trigger);
 
-    expect(screen.getByRole('dialog', { name: 'Se viene la preventa' })).toBeInTheDocument();
-    expect(screen.getByText(/más de 100 prendas de segunda mano/i)).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: 'Se viene la preventa' });
+    expect(dialog).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(/más de 100 prendas de segunda mano/i);
     expect(screen.getByRole('link', { name: 'Consultar preventa por WhatsApp' })).toHaveAttribute(
       'href', expect.stringContaining('wa.me/5492616706710'),
     );
