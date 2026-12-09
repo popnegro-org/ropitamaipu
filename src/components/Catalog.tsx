@@ -108,7 +108,7 @@ export default function Catalog() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-olive-50 text-olive-700"><SearchX size={24} aria-hidden /></span>
                 <h3 className="mt-5 font-display text-2xl text-forest-900">No encontramos prendas</h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-forest-800/70">Probá con otra búsqueda o quitá alguno de los filtros.</p>
-                <button type="button" onClick={resetFilters} className="mt-6 rounded-full border border-forest-800/25 px-6 py-2.5 text-sm font-medium text-forest-800">Limpiar búsqueda y filtros</button>
+                <button type="button" onClick={resetFilters} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-forest-800/25 px-6 py-2.5 text-center text-sm font-semibold text-forest-800 transition-colors hover:bg-forest-800 hover:text-cream-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-600 sm:w-auto">Limpiar búsqueda y filtros</button>
               </div>
             )}
           </>
