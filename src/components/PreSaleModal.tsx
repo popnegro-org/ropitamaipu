@@ -9,10 +9,10 @@ interface PreSaleModalProps {
 }
 
 const preSaleMessage =
-  '¡Hola! Vi la preventa de Ropa Maipú en la web y quisiera recibir información sobre las prendas y cómo participar.';
+  '¡Hola! Vi la preventa de Ropa Maipú y quisiera recibir información para participar.';
 
 export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -70,44 +70,37 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
         aria-modal="true"
         aria-labelledby="preventa-title"
         aria-describedby="preventa-description"
-        className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-9"
+        className="relative my-auto w-full max-w-md rounded-3xl border border-forest-900/10 bg-cream-100 p-6 shadow-2xl sm:p-8"
       >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Cerrar preventa"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-forest-800 transition-colors hover:bg-forest-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-600"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-forest-800 transition-colors hover:bg-forest-900/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-600"
         >
           <X size={20} aria-hidden />
         </button>
 
-        <p className="pr-10 text-xs font-semibold uppercase tracking-[0.2em] text-olive-700">
-          {site.name} · Próximamente
+        <p className="pr-10 text-xs font-semibold uppercase tracking-[0.16em] text-olive-700">
+          {site.name} · Preventa
         </p>
-        <h2 id="preventa-title" className="mt-5 font-display text-3xl leading-tight text-forest-900 sm:text-4xl">
-          Se viene la preventa
+        <h2 id="preventa-title" className="mt-3 font-display text-2xl leading-tight text-forest-900 sm:text-3xl">
+          Más de 100 prendas, muy pronto
         </h2>
-        <p id="preventa-description" className="mt-4 text-base leading-relaxed text-forest-800/80">
-          Estamos preparando una selección de más de 100 prendas de segunda mano.
-          El catálogo se irá publicando a medida que cada prenda esté lista y verificada.
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-forest-800">
-          ¿Querés conocer las novedades o consultar cómo participar? Escribinos y te contamos.
+        <p id="preventa-description" className="mt-3 pr-2 text-sm leading-relaxed text-forest-800">
+          Estamos preparando la preventa. El catálogo se publicará por etapas, con cada prenda lista y verificada.
         </p>
 
         <a
           href={whatsappLink(preSaleMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#007a52] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#006b47] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007a52]"
+          className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#007a52] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#006b47] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007a52]"
         >
           <MessageCircle size={18} aria-hidden />
-          Consultar preventa por WhatsApp
+          Consultar por WhatsApp
         </a>
-        <p className="mt-4 text-center text-xs text-forest-800/80">
-          Atención personalizada en Maipú, Mendoza.
-        </p>
       </section>
     </div>,
     document.body,
