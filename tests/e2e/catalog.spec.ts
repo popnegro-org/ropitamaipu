@@ -91,6 +91,11 @@ test('pre-sale modal opens on page load, stays compact, and routes inquiries to 
     .toHaveAttribute('href', /^https:\/\/wa\\.me\\/5492616706710/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
+  const mobileBox = await dialog.boundingBox();
+  expect(mobileBox).not.toBeNull();
+  expect(Math.abs(mobileBox!.x + mobileBox!.width / 2 - 160)).toBeLessThanOrEqual(2);
+  expect(mobileBox!.y + mobileBox!.height).toBeLessThanOrEqual(628);
+
   const results = await new AxeBuilder({ page })
     .include('[role="dialog"]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -101,4 +106,14 @@ test('pre-sale modal opens on page load, stays compact, and routes inquiries to 
   await expect(dialog).toHaveCount(0);
   await page.reload();
   await expect(dialog).toHaveCount(0);
+
+  await page.evaluate(() => sessionStorage.removeItem('ropamaipu-preventa-modal-seen'));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.reload();
+  await expect(dialog).toBeVisible();
+  const desktopBox = await dialog.boundingBox();
+  expect(desktopBox).not.toBeNull();
+  expect(desktopBox!.x).toBeGreaterThanOrEqual(24);
+  expect(desktopBox!.x).toBeLessThanOrEqual(26);
+  expect(desktopBox!.y + desktopBox!.height).toBeLessThanOrEqual(876);
 });
