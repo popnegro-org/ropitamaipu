@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { MessageCircle, X } from 'lucide-react';
 import { site, whatsappLink } from '@/data/site';
 
@@ -56,7 +57,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[60] flex items-center justify-center bg-forest-950/65 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
@@ -108,6 +109,7 @@ export default function PreSaleModal({ open, onClose }: PreSaleModalProps) {
           Atención personalizada en Maipú, Mendoza.
         </p>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }
