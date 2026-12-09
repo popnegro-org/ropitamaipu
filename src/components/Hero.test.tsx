@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import Hero from '@/components/Hero';
@@ -29,7 +29,7 @@ describe('Hero', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Más de 100 prendas, muy pronto' });
     expect(dialog).toHaveTextContent(/catálogo se publicará por etapas/i);
-    expect(dialog.getByRole('link', { name: 'Consultar por WhatsApp' })).toHaveAttribute(
+    expect(within(dialog).getByRole('link', { name: 'Consultar por WhatsApp' })).toHaveAttribute(
       'href', expect.stringContaining('wa.me/5492616706710'),
     );
     expect(window.sessionStorage.getItem('ropamaipu-preventa-modal-seen')).toBe('true');
