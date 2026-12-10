@@ -25,7 +25,7 @@ export default function InstagramSection() {
           href={ivanaRaccaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 text-sm font-medium text-cream-100 transition-colors hover:bg-forest-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive-600 focus-visible:ring-offset-2"
+          className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-forest-800 px-6 py-3.5 text-center text-sm font-semibold text-cream-100 transition-colors hover:bg-forest-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive-600 focus-visible:ring-offset-2 sm:w-auto sm:px-7"
         >
           Descubrir Ivana Racca
           <ArrowUpRight size={17} aria-hidden />

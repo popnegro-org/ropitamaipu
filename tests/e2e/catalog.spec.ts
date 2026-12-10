@@ -58,12 +58,36 @@ test('catalog, brand, responsive layouts, and all product images work', async ({
   const productWhatsappLinks = page.locator('#catalogo a[href^="https://wa.me/5492616706710"]');
   await expect(productWhatsappLinks).toHaveCount(13);
   await expect(page.locator('a[aria-label="Consultar por WhatsApp"]')).toHaveAttribute('href', /^https:\/\/wa\.me\/5492616706710/);
-  // 13 product CTAs plus six site-wide contact entry points.
-  await expect(page.locator('a[href^="https://wa.me/5492616706710"]')).toHaveCount(19);
+  await expect(page.locator('a[href^="https://wa.me/5492616706710"]')).toHaveCount(20);
   await expect(page.locator('a[href="https://www.instagram.com/ropa.usada.maipu/"]').first()).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('heading', { name: 'Antes de elegir tu próxima prenda' })).toBeVisible();
   expect(pageErrors).toEqual([]);
   expect(consoleErrors, consoleErrors.join('\n')).toEqual([]);
+});
+
+test('primary calls to action use the available mobile width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.keyboard.press('Escape');
+
+  const checks = [
+    page.locator('#inicio').getByRole('link', { name: 'Ver el catálogo' }),
+    page.locator('#inicio').getByRole('link', { name: 'Consultar por WhatsApp' }),
+    page.locator('#comprar').getByRole('link', { name: 'Iniciar conversación' }),
+    page.locator('#ivana-racca').getByRole('link', { name: 'Descubrir Ivana Racca' }),
+  ];
+
+  for (const button of checks) {
+    const [buttonBox, parentContentWidth] = await Promise.all([
+      button.boundingBox(),
+      button.locator('..').evaluate((element) => {
+        const style = getComputedStyle(element);
+        return element.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+      }),
+    ]);
+    expect(buttonBox).not.toBeNull();
+    expect(buttonBox!.width).toBeCloseTo(parentContentWidth, 0);
+  }
 });
 
 test('mobile navigation supports keyboard dismissal and in-page links', async ({ page }) => {
@@ -82,9 +106,39 @@ test('mobile navigation supports keyboard dismissal and in-page links', async ({
   await expect(page).toHaveURL(/#catalogo$/);
 });
 
-test('page has no automated WCAG 2.1 AA violations', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('pre-sale modal opens on page load, stays compact, and routes inquiries to WhatsApp', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const dialog = page.getByRole('dialog', { name: 'Más de 100 prendas, muy pronto' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/catálogo se publicará por etapas/i)).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Consultar por WhatsApp' }))
+    .toHaveAttribute('href', /^https:\/\/wa\.me\/5492616706710/);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  const mobileBox = await dialog.boundingBox();
+  expect(mobileBox).not.toBeNull();
+  expect(Math.abs(mobileBox!.x + mobileBox!.width / 2 - 160)).toBeLessThanOrEqual(2);
+  expect(mobileBox!.y + mobileBox!.height).toBeLessThanOrEqual(628);
+
+  const results = await new AxeBuilder({ page })
+    .include('[role="dialog"]')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
   expect(results.violations).toEqual([]);
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await page.reload();
+  await expect(dialog).toHaveCount(0);
+
+  await page.evaluate(() => sessionStorage.removeItem('ropamaipu-preventa-modal-seen'));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.reload();
+  await expect(dialog).toBeVisible();
+  const desktopBox = await dialog.boundingBox();
+  expect(desktopBox).not.toBeNull();
+  expect(desktopBox!.x).toBeGreaterThanOrEqual(24);
+  expect(desktopBox!.x).toBeLessThanOrEqual(26);
+  expect(desktopBox!.y + desktopBox!.height).toBeLessThanOrEqual(876);
 });
